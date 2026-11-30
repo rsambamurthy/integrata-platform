@@ -1,8 +1,8 @@
 /**
- * Two-step sign-in (authenticator app) for staff, as VendorGate does it: set-up with a QR code, recovery codes shown
+ * Two-factor authentication (authenticator app) for staff, as VendorGate does it: set-up with a QR code, recovery codes shown
  * once, and turning it off with the password and a code. The product supplies the calls; the kit owns the screens.
  */
-import { useEffect, useState, type FormEvent, type InputHTMLAttributes } from 'react';
+import { useEffect, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
 import { Alert, Badge, Button } from './ui.js';
 import { kt } from './text.js';
 
@@ -10,6 +10,39 @@ import { kt } from './text.js';
 export function OtpInput({ value, onChange, ...rest }: { value: string; onChange: (v: string) => void } & Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'>) {
   return <input className="otp-input" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="••••••"
     aria-label={kt('mfa.codeLabel')} {...rest} value={value} onChange={(e) => onChange(e.target.value.replace(/\D/g, ''))} />;
+}
+
+/** Set-up step: QR code, the key to type in by hand, and the first code. */
+export function TwoStepSetup({ qr, secret, code, onCode, onSubmit, busy }: { qr: string; secret: string; code: string; onCode: (v: string) => void; onSubmit: () => void; busy?: boolean }) {
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); onSubmit(); }} className="mfa-setup">
+      <img src={qr} alt={kt('mfa.qrAlt')} width={180} height={180} />
+      <div className="stack">
+        <ol className="small">
+          <li>{kt('mfa.step1')}</li>
+          <li>{kt('mfa.step2')} <code className="mono break">{secret}</code></li>
+          <li>{kt('mfa.step3')}</li>
+        </ol>
+        <OtpInput value={code} onChange={onCode} autoFocus />
+        <Button type="submit" busy={busy} disabled={code.length !== 6}>{kt('mfa.turnOn')}</Button>
+      </div>
+    </form>
+  );
+}
+
+/** The recovery codes, shown once, with Copy and Download; `children` adds the "I've saved them" action. */
+export function RecoveryCodes({ codes, filename = 'recovery-codes.txt', children }: { codes: string[]; filename?: string; children?: ReactNode }) {
+  return (
+    <>
+      <Alert kind="success">{kt('mfa.codesSaved')}</Alert>
+      <div className="recovery-codes mono">{codes.map((c) => <span key={c}>{c}</span>)}</div>
+      <div className="btn-row">
+        <Button variant="secondary" small onClick={() => navigator.clipboard?.writeText(codes.join('\n'))}>{kt('mfa.copy')}</Button>
+        <a className="btn btn-secondary btn-sm" download={filename} href={`data:text/plain;charset=utf-8,${encodeURIComponent(codes.join('\n'))}`}>{kt('mfa.download')}</a>
+        {children}
+      </div>
+    </>
+  );
 }
 
 export interface TwoStepApi {
@@ -32,7 +65,7 @@ export function TwoStepCard({ enabled, required, autoStart, api, onChange }: {
   const run = async (fn: () => Promise<void>) => { setError(undefined); setBusy(true); try { await fn(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); } };
   const start = () => run(async () => setSetup(await api.setup()));
   useEffect(() => { if (autoStart && !enabled) start(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const turnOn = (e: FormEvent) => { e.preventDefault(); run(async () => { setCodes(await api.enable(code)); setSetup(undefined); setCode(''); }); };
+  const turnOn = () => { run(async () => { setCodes(await api.enable(code)); setSetup(undefined); setCode(''); }); };
   const turnOff = (e: FormEvent) => { e.preventDefault(); if (off) run(async () => { await api.disable(off); setOff(null); await onChange(); }); };
 
   return (
@@ -41,15 +74,9 @@ export function TwoStepCard({ enabled, required, autoStart, api, onChange }: {
       <p className="muted small">{kt('mfa.about')}</p>
       {error && <Alert kind="error">{error}</Alert>}
       {codes ? (
-        <>
-          <Alert kind="success">{kt('mfa.codesSaved')}</Alert>
-          <div className="recovery-codes mono">{codes.map((c) => <span key={c}>{c}</span>)}</div>
-          <div className="btn-row">
-            <Button variant="secondary" small onClick={() => navigator.clipboard?.writeText(codes.join('\n'))}>{kt('mfa.copy')}</Button>
-            <a className="btn btn-secondary btn-sm" download="recovery-codes.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(codes.join('\n'))}`}>{kt('mfa.download')}</a>
-            <Button small onClick={async () => { setCodes(undefined); await onChange(); }}>{kt('mfa.saved')}</Button>
-          </div>
-        </>
+        <RecoveryCodes codes={codes}>
+          <Button small onClick={async () => { setCodes(undefined); await onChange(); }}>{kt('mfa.saved')}</Button>
+        </RecoveryCodes>
       ) : enabled ? (
         required ? <p className="small muted">{kt('mfa.requiredNote')}</p> : off ? (
           <form onSubmit={turnOff} className="inline-form">
@@ -60,18 +87,7 @@ export function TwoStepCard({ enabled, required, autoStart, api, onChange }: {
           </form>
         ) : <Button variant="secondary" small onClick={() => setOff({ password: '', code: '' })}>{kt('mfa.turnOffAsk')}</Button>
       ) : setup ? (
-        <form onSubmit={turnOn} className="mfa-setup">
-          <img src={setup.qr} alt={kt('mfa.qrAlt')} width={180} height={180} />
-          <div className="stack">
-            <ol className="small">
-              <li>{kt('mfa.step1')}</li>
-              <li>{kt('mfa.step2')} <code className="mono break">{setup.secret}</code></li>
-              <li>{kt('mfa.step3')}</li>
-            </ol>
-            <OtpInput value={code} onChange={setCode} autoFocus />
-            <Button type="submit" busy={busy} disabled={code.length !== 6}>{kt('mfa.turnOn')}</Button>
-          </div>
-        </form>
+        <TwoStepSetup qr={setup.qr} secret={setup.secret} code={code} onCode={setCode} onSubmit={turnOn} busy={busy} />
       ) : (
         <Button small busy={busy} onClick={start}>{kt('mfa.start')}</Button>
       )}
