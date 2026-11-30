@@ -1,0 +1,52 @@
+/* @integrata/ui — design tokens (Integrata Standard §2.2).
+   The values are VendorGate's effective values today (the reference implementation).
+   Products set only their accent with <html data-product="…">; workspace branding (applyBranding) may
+   override --ig-brand, --ig-head, --ig-accent, --ig-btn and --ig-focus at runtime. */
+:root {
+  /* Workspace brand (customer colour; links, modal headers, focus ring) */
+  --ig-brand: #1f2758;
+  --ig-brand-600: color-mix(in srgb, var(--ig-brand) 82%, black);
+  --ig-brand-50: color-mix(in srgb, var(--ig-brand) 6%, white);
+  --ig-brand-100: color-mix(in srgb, var(--ig-brand) 16%, white);
+
+  /* Frame */
+  --ig-head: #312e81;                 /* Integrata indigo top bar */
+  --ig-accent: #7a210b;               /* product accent (Integrata maroon by default) */
+  --ig-active: color-mix(in srgb, var(--ig-head) 14%, white);
+  --ig-side-line: #e2e8f0;
+  --ig-soft: #f8fafd;
+  --ig-side-text: #0f172a;
+  --ig-side-muted: #64748b;
+
+  /* Ink and surfaces */
+  --ig-ink: #1e293b;
+  --ig-ink-2: #475569;
+  --ig-muted: #64748b;
+  --ig-line: #e2e8f0;
+  --ig-line-2: #f1f5f9;
+  --ig-bg: #f1f5f9;
+  --ig-card: #ffffff;
+
+  /* Meaning */
+  --ig-success: #1a7f4b; --ig-success-bg: #e7f6ee;
+  --ig-warning: #8a5a00; --ig-warning-bg: #fff4dc;
+  --ig-error:   #b3261e; --ig-error-bg:   #fdecea;
+  --ig-info:    #1f5fa8; --ig-info-bg:    #e9f1fb;
+
+  /* Action */
+  --ig-btn: #2563eb;
+  --ig-focus: #3b82f6;
+
+  /* Shape and type */
+  --ig-radius: 12px;
+  --ig-shadow: none;
+  --ig-font: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ig-font-head: 'Rubik', 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+  --ig-font-rtl: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, Tahoma, sans-serif;
+}
+
+/* Product accents */
+[data-product="vendorgate"] { --ig-accent: #7a210b; }
+[data-product="quayly"]     { --ig-accent: #0b6efd; }
+[data-product="complydesk"] { --ig-accent: #0f766e; }
+[data-product="creditum"]   { --ig-accent: #7c3aed; }
