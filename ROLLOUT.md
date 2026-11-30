@@ -15,8 +15,10 @@ Each step is useful on its own. VendorGate moves first in every step because it 
       `TabStrip`, `applyBranding`, `setProduct`, `configureUi`, `monogram`, `humanize` — CSS extracted from VendorGate
 - [x] CSS variables renamed to `--ig-*`; VendorGate keeps its old names as aliases
 - [x] VendorGate imports the kit — 30 staff pages, modal, rail and phone drawer identical before/after; 28 browser tests pass
-- [ ] v0.2: formatters with locale, i18n core, Field / FieldGrid, Table, Stat, Toast, `ExcelImportModal`, `HistoryCard`,
-      `ApprovalTimeline`, `LevelsEditor`, `ModuleSettings`
+- [x] v0.2: formatters with locale, PageHeader, Card, Field / FieldGrid, Table, Stat / StatGrid, Toast, `HistoryCard`,
+      `ExcelImportModal`; form-control, table, card and stat CSS — VendorGate identical on 30 pages (28 browser tests),
+      Quayly's cards, fields, tables, stat tiles and toasts now from the kit (62 tests)
+- [ ] Later, when a second product needs them: i18n core, `ApprovalTimeline`, `LevelsEditor`, `ModuleSettings`
 - [x] Quayly: copied `AppFrame.jsx` / `NavIcon.jsx` and frame / button / alert / modal / tab / badge CSS replaced by the kit;
       alert and button classes renamed by meaning; IBM Plex Sans / Rubik; wide dialogs use `Modal size="xl"` (kit 0.1.1)
 - [ ] Decide: Quayly's Business Partners and Pricing groups — keep beside Administration, or move inside it (Standard)

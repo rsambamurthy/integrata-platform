@@ -78,7 +78,7 @@ Semantic names only, never colour names.
 | Modal | `title`, body, `footer`; `wide` |
 | Table | server-paged with `Pager`; row click opens the record |
 | Field | label, hint, error; `FieldGrid` for forms |
-| Others | `Tabs`/`TabStrip`, `Stat`, `Empty`, `Loading`, `Toast`, `ExcelImportModal`, `HistoryCard`, `ApprovalTimeline`, `ApprovalLevelsEditor`, `ModuleSettings`, `ReadOnly` |
+| Others | `PageHeader`, `Card`, `FieldGrid`, `TabStrip`, `Stat` / `StatGrid`, `Empty`, `Spinner`, `Toast`, `ExcelImportModal`, `HistoryCard`. Product-only screens (`ApprovalTimeline`, `LevelsEditor`, `ModuleSettings`) move into the kit when a second product needs them. |
 
 ### 2.5 Words on screens
 - Plain English, sentence case ("Send quotation", not "Send Quotation").
