@@ -32,25 +32,43 @@ export const body = (schema) => (req, _res, next) => {
     }
 };
 /**
- * The error handler: { error, details?, code? } with the right status. Unknown errors are logged and answered with a
- * generic 500 (no internals leak). `translate` lets a product answer in the caller's language.
+ * The error handler: { error, details? (max 20), code? } with the right status. Unknown errors are logged and answered
+ * with a generic 500 (no internals leak).
+ * - `translate` answers in the caller's language (the message and each detail's `message` / `label`).
+ * - `map` turns a product's own errors into an HttpError first (return undefined to leave one alone).
  */
 export function errorHandler(opts = {}) {
     const log = opts.logger ?? defaultLogger;
     return (err, req, res, _next) => {
         const tx = (s) => (opts.translate ? opts.translate(s, req) : s);
+        const txDetails = (d) => {
+            if (!Array.isArray(d))
+                return d;
+            const list = d.slice(0, 20);
+            if (!opts.translate)
+                return list;
+            return list.map((x) => (x && typeof x === 'object'
+                ? { ...x, ...(typeof x.message === 'string' ? { message: tx(x.message) } : {}), ...(typeof x.label === 'string' ? { label: tx(x.label) } : {}) }
+                : x));
+        };
+        const mapped = opts.map?.(err, req);
+        if (mapped)
+            err = mapped;
         if (err instanceof ZodError)
-            return res.status(400).json({ error: tx(err.issues[0]?.message ?? 'Invalid input'), details: err.issues.slice(0, 20), code: 'INVALID_INPUT' });
+            return res.status(400).json({ error: tx(err.issues[0]?.message ?? 'Invalid input'), details: txDetails(err.issues), code: 'INVALID_INPUT' });
         if (err instanceof HttpError)
-            return res.status(err.status).json({ error: tx(err.message), details: Array.isArray(err.details) ? err.details.slice(0, 20) : err.details, code: err.code });
+            return res.status(err.status).json({ error: tx(err.message), details: txDetails(err.details), code: err.code });
         const e = err;
+        // Upload problems (multer): too large, too many files, unexpected field.
+        if (e?.name === 'MulterError')
+            return res.status(400).json({ error: tx(e.code === 'LIMIT_FILE_SIZE' ? 'The file is too large.' : e.message ?? 'The upload could not be read.') });
         if (e?.type === 'entity.too.large')
             return res.status(413).json({ error: tx('The request is too large.') });
         if (e?.type === 'entity.parse.failed' || e?.type === 'encoding.unsupported' || e?.type === 'charset.unsupported')
             return res.status(400).json({ error: tx('The request could not be read.') });
         if (err instanceof URIError || (e?.status === 400 && /decode param/i.test(e?.message ?? '')))
             return res.status(400).json({ error: tx('The address is not valid.') });
-        // Errors that carry their own 4xx status and say they are safe to show (e.g. body-parser, multer).
+        // Errors that carry their own 4xx status are the caller's mistake and safe to show.
         const status = e?.status ?? e?.statusCode;
         if (status && status >= 400 && status < 500 && e?.message)
             return res.status(status).json({ error: tx(e.message) });

@@ -50,7 +50,7 @@ export function healthHandler(opts = {}) {
     return async (_req, res) => {
         try {
             await opts.check?.();
-            res.json({ ok: true, version: opts.version ?? process.env.APP_VERSION ?? 'dev' });
+            res.json({ ok: true, version: opts.version ?? process.env.APP_VERSION ?? 'dev', ...opts.info });
         }
         catch {
             res.status(503).json({ ok: false, error: 'database unavailable' });

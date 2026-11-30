@@ -11,7 +11,7 @@ export function createJobs(opts) {
     let boss = null;
     /** Register a job; `expireInSeconds` is how long one run may take before pg-boss gives up on it. */
     function defineJob(name, handler, o = {}) {
-        defs.set(name, { handler, retryLimit: 4, retryDelay: 30, expireInSeconds: 300, ...o });
+        defs.set(name, { handler, retryLimit: 4, retryDelay: 30, expireInSeconds: 300, policy: 'standard', ...o });
     }
     /** Queue a job (or run it now when the queue is off). `singletonKey` drops duplicates waiting with the same key. */
     async function enqueue(name, data, o = {}) {
@@ -27,11 +27,12 @@ export function createJobs(opts) {
             }
             return;
         }
-        await boss.send(name, data, { retryLimit: def.retryLimit, retryDelay: def.retryDelay, retryBackoff: true, expireInSeconds: def.expireInSeconds, ...o });
+        const { policy: _p, handler: _h, ...sendOpts } = def;
+        await boss.send(name, data, { ...sendOpts, retryBackoff: true, ...o });
     }
     /**
      * Start workers and cron schedules (5-field cron, at most once a minute). A schedule fires once per minute across all
-     * instances; one run of a job at a time (a slow run isn't overlapped by the next).
+     * instances; give sweeps `policy: 'singleton'` so a slow run isn't overlapped by the next.
      */
     async function start(schedules = []) {
         if (opts.enabled === false) {
@@ -42,7 +43,7 @@ export function createJobs(opts) {
         b.on('error', (err) => log.error({ err }, 'job queue error'));
         await b.start();
         for (const [name, def] of defs) {
-            await b.createQueue(name, { policy: 'singleton' }).catch(() => { });
+            await b.createQueue(name, { policy: def.policy }).catch(() => { });
             await b.work(name, { batchSize: 1 }, async ([job]) => {
                 try {
                     await def.handler(job.data);
