@@ -1,6 +1,6 @@
 {
   "name": "@integrata/ui",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Integrata UI kit: tokens, fonts, app frame and shared components for every Integratatech.ai product",
   "license": "UNLICENSED",
   "type": "module",

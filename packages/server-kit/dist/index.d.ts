@@ -1,7 +1,7 @@
 export { logger, createLogger, type Logger } from './logger.js';
 export { HttpError, ah, validate, body, errorHandler } from './http.js';
 export { securityHeaders, noStore, csrfGuard, healthHandler } from './security.js';
-export { createJobs, type Jobs, type Schedule } from './jobs.js';
+export { createJobs, type Jobs, type Schedule, type QueuePolicy } from './jobs.js';
 export { toCsv } from './csv.js';
 export { convert, toPdf, officeAvailable } from './office.js';
 export { newTotp, verifyTotp } from './totp.js';

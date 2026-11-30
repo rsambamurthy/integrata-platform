@@ -16,10 +16,13 @@ export declare function validate<S extends ZodTypeAny>(schema: S, value: unknown
 /** Middleware: validate req.body (and replace it with the parsed value). */
 export declare const body: (schema: ZodTypeAny) => RequestHandler;
 /**
- * The error handler: { error, details?, code? } with the right status. Unknown errors are logged and answered with a
- * generic 500 (no internals leak). `translate` lets a product answer in the caller's language.
+ * The error handler: { error, details? (max 20), code? } with the right status. Unknown errors are logged and answered
+ * with a generic 500 (no internals leak).
+ * - `translate` answers in the caller's language (the message and each detail's `message` / `label`).
+ * - `map` turns a product's own errors into an HttpError first (return undefined to leave one alone).
  */
 export declare function errorHandler(opts?: {
     logger?: Logger;
     translate?: (message: string, req: Request) => string;
+    map?: (err: unknown, req: Request) => HttpError | undefined;
 }): (err: unknown, req: Request, res: Response, _next: NextFunction) => Response<any, Record<string, any>> | undefined;

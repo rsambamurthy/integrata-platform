@@ -7,7 +7,7 @@ describe('TwoStepCard', () => {
     const api = { setup: vi.fn(async () => ({ qr: 'data:image/png;base64,x', secret: 'ABCDEF' })), enable: vi.fn(async () => ['AAAA1', 'BBBB2']), disable: vi.fn() };
     const onChange = vi.fn();
     render(<TwoStepCard enabled={false} required={false} api={api} onChange={onChange} />);
-    fireEvent.click(screen.getByText('Set up two-step sign-in'));
+    fireEvent.click(screen.getByText('Set up two-factor authentication'));
     await screen.findByText('ABCDEF');
     fireEvent.change(screen.getByLabelText('6-digit code'), { target: { value: '12a3456' } });
     fireEvent.click(screen.getByText('Turn on'));
@@ -19,6 +19,6 @@ describe('TwoStepCard', () => {
   it('cannot be turned off when the workspace requires it', () => {
     render(<TwoStepCard enabled required api={{ setup: vi.fn(), enable: vi.fn(), disable: vi.fn() }} onChange={() => {}} />);
     expect(screen.queryByText('Turn off…')).toBeNull();
-    expect(screen.getByText(/requires two-step sign-in/)).toBeTruthy();
+    expect(screen.getByText(/requires two-factor authentication/)).toBeTruthy();
   });
 });

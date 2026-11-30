@@ -146,7 +146,7 @@ a.af-user-chip:hover, a.af-user-chip.active { background: rgba(255,255,255,.2); 
 .mfa-setup { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
 .mfa-setup img { border: 1px solid var(--ig-line); border-radius: 8px; }
 .mfa-setup ol { margin: 0; padding-inline-start: 18px; }
-.mfa-setup .stack { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 8px; }
+.mfa-setup .stack { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 12px; }
 .mfa-setup code { overflow-wrap: anywhere; }
 .inline-form { display: flex; gap: 8px; flex-wrap: wrap; }
 .inline-form input { width: auto; flex: 1; min-width: 140px; }
