@@ -171,6 +171,11 @@ Every block must be usable from outside, so it can work on its own **and** be jo
   `X-Integrata-Signature: sha256=<HMAC-SHA256(secret, timestamp + "." + body)>` — VendorGate's current scheme
   under a shared name. VendorGate keeps sending its `X-VendorGate-*` headers alongside until customers have moved.
 - Delivery: retried with back-off, delivery log visible under Administration → Integrations, manual resend.
+- Event data between products is one zod schema in `@integrata/api-kit` (`contracts.ts`): the sender's tests check it,
+  the receiver validates with it. Add optional fields only; anything else is a new event name.
+- Receivers check the signature over the raw body and refuse deliveries older than 5 minutes (`verifyWebhook`), and
+  apply each `X-Integrata-Delivery` once.
+- Outbound addresses (webhooks, connectors): https and public addresses only in production (`checkTarget`).
 
 ### 4.4 Joining Integrata products
 Products talk to each other **only** through public APIs and events, never by reading each other's database.
@@ -178,7 +183,7 @@ First links to build (from the end-to-end journey):
 
 | From | Event / call | To |
 |---|---|---|
-| VendorGate | `purchase_order.issued` → shipment projection | Quayly |
+| VendorGate | `purchase_order.issued` / `.revised`, `shipment.created` → expected shipment (**live**, Quayly Administration → Integrations gives the address and secret; VendorGate Administration → Integrations → Webhooks) | Quayly |
 | VendorGate | freight RFQ (FOB) | Quayly `POST /api/v1/freight-enquiries` |
 | VendorGate | `shipment.readiness_notified` | Quayly |
 | Quayly | `shipment.documents_issued` (BL / AWB) | VendorGate ASN |
