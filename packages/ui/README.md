@@ -11,6 +11,7 @@ The Integrata UI kit — one copy of the look for every Integratatech.ai product
 | `configureUi({ t, formatDate })`, `kt` | plug in the product's translator (and own date writer, e.g. Arabic) |
 | `PageHeader`, `Card`, `Field`, `FieldGrid`, `Table`, `Stat`, `StatGrid` | page building blocks (0.2) |
 | `ToastProvider`, `useToast`, `HistoryCard`, `ExcelImportModal` | notifications, record history, two-step Excel import (0.2) |
+| `TwoStepCard`, `OtpInput` | two-step sign-in: set-up with QR code, recovery codes, turn off; the 6-digit code box (0.3) |
 | `setLocale`, `num`, `money`, `moneyShort`, `fmtDate`, `fmtDateTime`, `fmtSize`, `monogram`, `humanize` | numbers, money and dates in the workspace's locale (0.2) |
 
 ## Use in a product
