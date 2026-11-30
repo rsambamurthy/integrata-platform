@@ -34,6 +34,7 @@ code, database, API paths and event names. Change a word here first, then in the
 | Price offer a partner agent sends us | **Agent quote** | `agentQuote` |
 | Buyer's order to a supplier | **Purchase order (PO)** | `purchaseOrder` |
 | Supplier's notice that goods have shipped | **Shipment notice (ASN)** | `shipment` |
+| A purchase order the C&F agent expects to move (from the buyer's system) | **Expected shipment** | `shipmentProjection` (`/shipment-projections`) |
 | Notice that cargo is ready | **Readiness notice** | `readinessNotice` |
 | Bill of lading / air waybill | **BL / AWB** | `transportDocument` |
 | Supplier's or agent's bill | **Invoice** | `invoice` |
@@ -60,6 +61,12 @@ Screens show the **label**; APIs and databases store the **code**. Use the neare
 | `COMPLETED` | Completed | Finished |
 | `CANCELLED` | Cancelled | Stopped before finishing |
 | `EXPIRED` | Expired | Past its end date |
+| `EXPECTED` | Expected | Announced but not yet ready or shipped (expected shipments) |
+| `READY` | Ready | Goods ready to ship (readiness notice) |
+| `SHIPPED` | Shipped | Goods have left (shipment notice received) |
+
+Events between products: `purchase_order.issued`, `purchase_order.revised`, `purchase_order.accepted`, `shipment.created`,
+`shipment.cancelled`, `invoice.approved`, `webhook.tested`. Their data is defined once in `@integrata/api-kit` (`contracts.ts`).
 
 Quayly stores lower-case statuses today (`draft`, `confirmed`…). It keeps them internally and maps them to these
 codes in its public API; new tables use the codes above.

@@ -46,12 +46,21 @@ Each step is useful on its own. VendorGate moves first in every step because it 
 - [ ] Add a tenant-context interface that works for both shared-table and schema-per-tenant
 
 ## Step 4 — `@integrata/api-kit`
-- [ ] Move from VendorGate: API keys, Bearer middleware, webhook signer and delivery log
-- [ ] Add: event envelope, `X-Integrata-*` headers (VendorGate keeps `X-VendorGate-*` too), Idempotency-Key,
-      OpenAPI generation from zod, CI compatibility check
-- [ ] VendorGate publishes `/api/v1/openapi.json`
-- [ ] Quayly `/api/v1`: freight enquiries, quotations, bookings, shipments, freight invoices; webhooks
-- [ ] First link live: VendorGate PO issued → Quayly shipment projection
+- [x] v0.1: API keys (`newApiKey`, `bearerAuth`), envelope and signed `X-Integrata-*` headers (`webhookHeaders`, legacy
+      names alongside), `verifyWebhook` (signature + 5-minute window), `postWebhook` with safe addresses (`checkTarget`),
+      retry schedule, Idempotency-Key middleware with a store interface, OpenAPI 3.1 from zod and `breakingChanges`,
+      money / paging shapes, shared event data contracts (`PurchaseOrderData`, `ShipmentData`)
+- [x] server-kit 0.3: the error handler keeps `code` / `details` of any 4xx error (the API kit's ApiError)
+- [x] VendorGate: keys and Bearer check from the kit; `X-Integrata-*` headers on its ERP webhooks (with `X-VendorGate-*`);
+      Idempotency-Key on `/api/v1` writes; `/api/v1/openapi.json` with a CI check against `docs/openapi.json`;
+      Webhooks under Administration → Integrations (events, delivery log, retries, resend, test, receiver's secret)
+- [x] Quayly `/api/v1`: expected shipments (`/shipment-projections`), API keys, Idempotency-Key, OpenAPI; inbound
+      address for a buyer's VendorGate; Expected shipments screen with "Make RFQ"
+- [x] First link live: VendorGate PO issued → Quayly expected shipment → RFQ (tested end to end)
+- [ ] Next links: freight RFQ (FOB) from VendorGate; readiness notice; BL / AWB back to VendorGate's ASN; freight invoice
+      into VendorGate Invoices
+- [ ] Quayly `/api/v1`: freight enquiries, quotations, bookings, freight invoices; Quayly's own outgoing webhooks
+- [ ] CI: run the OpenAPI checks on every pull request (GitHub Actions)
 
 ## Step 5 — Platform layer
 - [ ] One sign-in across products (SSO between Integrata products), shared tenants and plans

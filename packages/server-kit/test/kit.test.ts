@@ -59,6 +59,7 @@ describe('security and errors', () => {
     const a = express();
     a.get('/x/zod', ah(async () => { validate(z.object({ name: z.string({ message: 'Name is required' }) }), {}); }));
     a.get('/x/mine', ah(async () => { throw new Error('No values to set'); }));
+    a.get('/x/coded', ah(async () => { throw Object.assign(new Error('No key'), { status: 401, code: 'API_KEY_MISSING' }); }));
     a.get('/x/upload', ah(async () => { throw Object.assign(new Error('File too large'), { name: 'MulterError', code: 'LIMIT_FILE_SIZE' }); }));
     a.use(errorHandler({
       translate: (m, req) => (req.get('x-lang') === 'ar' ? `ar:${m}` : m),
@@ -69,6 +70,7 @@ describe('security and errors', () => {
     expect(z1.body.details[0].message).toBe('ar:Name is required');
     expect((await request(a).get('/x/mine')).body).toEqual({ error: 'Nothing to change.' });
     expect((await request(a).get('/x/upload')).body).toEqual({ error: 'The file is too large.' });
+    expect((await request(a).get('/x/coded')).body).toEqual({ error: 'No key', code: 'API_KEY_MISSING' });
   });
   it('adds product facts to the health answer', async () => {
     const a = express();
