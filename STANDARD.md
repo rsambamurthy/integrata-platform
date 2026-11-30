@@ -43,14 +43,15 @@ Defined once in `packages/ui/tokens.css`. Products set only:
 
 | Token group | Tokens |
 |---|---|
-| Frame | `--ig-head` (top bar, Integrata indigo `#312e81`), `--ig-accent` (product accent), `--ig-active` |
+| Brand | `--ig-brand` (workspace colour: links, modal headers, focus) with `-600`, `-50`, `-100` shades |
+| Frame | `--ig-head` (top bar, Integrata indigo `#312e81`), `--ig-accent` (product accent), `--ig-active`, `--ig-side-*` |
 | Ink | `--ig-ink`, `--ig-ink-2`, `--ig-muted`, `--ig-line`, `--ig-line-2`, `--ig-bg`, `--ig-card` |
 | Meaning | `--ig-success`, `--ig-warning`, `--ig-error`, `--ig-info`, each with a `-bg` pair |
 | Action | `--ig-btn` (primary button), `--ig-focus` |
-| Shape | `--ig-radius` (10px), `--ig-shadow` |
-| Type | Inter (self-hosted via `@fontsource/inter`), 14px base, 1.5 line height |
+| Shape | `--ig-radius` (12px), `--ig-shadow` |
+| Type | IBM Plex Sans for text, Rubik for headings, IBM Plex Sans Arabic for Arabic — shipped inside the kit; 14px base, 1.5 line height |
 
-Product accents: **VendorGate** `#7a210b` (maroon) · **Quayly** `#0b6efd` (blue) · **ComplyDesk** `#0f766e` (teal) ·
+Product accents: **VendorGate** `#7a210b` (Integrata maroon, the kit default) · **Quayly** `#0b6efd` (blue) · **ComplyDesk** `#0f766e` (teal) ·
 **Creditum** `#7c3aed` (violet). New products pick an accent that is not taken and add it here.
 
 Workspace branding (customer colour and logo) works as VendorGate's `applyBranding` does today: the bar becomes a
