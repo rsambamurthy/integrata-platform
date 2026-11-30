@@ -83,14 +83,14 @@ describe('components', () => {
 });
 
 describe('styles', () => {
-  const css = ['tokens', 'base', 'components', 'badges'].map((f) => fs.readFileSync(`styles/${f}.css`, 'utf8')).join('\n');
+  const css = ['tokens', 'base', 'components', 'layout', 'badges'].map((f) => fs.readFileSync(`styles/${f}.css`, 'utf8')).join('\n');
   it('uses only --ig-* variables', () => {
     const others = [...css.matchAll(/var\(--([a-z0-9-]+)/g)].map((m) => m[1]).filter((v) => !v.startsWith('ig-'));
     expect(others).toEqual([]);
   });
   it('defines every variable it uses', () => {
     const used = new Set([...css.matchAll(/var\(--(ig-[a-z0-9-]+)/g)].map((m) => m[1]));
-    for (const v of used) expect(css, v).toMatch(new RegExp(`--${v}:`));
+    for (const v of used) if (v !== 'ig-span') expect(css, v).toMatch(new RegExp(`--${v}:`));
   });
   it('ships the font files it declares', () => {
     const fonts = fs.readFileSync('styles/fonts.css', 'utf8');

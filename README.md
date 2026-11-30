@@ -8,8 +8,10 @@ The Integrata UI kit — one copy of the look for every Integratatech.ai product
 | `AppFrame`, `NavIcon`, `ICONS` | coloured top bar + white grouped sidebar, rail mode, phone drawer, RTL |
 | `Modal`, `Alert`, `Empty`, `Badge`, `Button`, `Spinner`, `Pager`, `TabStrip` | shared components |
 | `applyBranding`, `setProduct` | workspace colour / product accent |
-| `configureUi({ t })`, `kt` | plug in the product's translator for the kit's own words |
-| `monogram`, `humanize` | small formatters |
+| `configureUi({ t, formatDate })`, `kt` | plug in the product's translator (and own date writer, e.g. Arabic) |
+| `PageHeader`, `Card`, `Field`, `FieldGrid`, `Table`, `Stat`, `StatGrid` | page building blocks (0.2) |
+| `ToastProvider`, `useToast`, `HistoryCard`, `ExcelImportModal` | notifications, record history, two-step Excel import (0.2) |
+| `setLocale`, `num`, `money`, `moneyShort`, `fmtDate`, `fmtDateTime`, `fmtSize`, `monogram`, `humanize` | numbers, money and dates in the workspace's locale (0.2) |
 
 ## Use in a product
 
@@ -38,8 +40,13 @@ registry login, and the version can never move under them.
 | Version | Release commit | Notes |
 |---|---|---|
 | 0.1.0 | `1cef2b6` | first extraction from VendorGate |
-| 0.1.1 | see `ui-release` branch | `Modal size="xl"`, `.modal-body` moved into the kit, modal title colour |
+| 0.1.1 | `8b8ea3e` | `Modal size="xl"`, `.modal-body` moved into the kit, modal title colour |
+| 0.2.0 | see `ui-release` branch | page header, card, field, table, stat, toast, history card, Excel import, formatters; form controls and tables CSS |
 
-## Next (v0.2)
-Formatters with locale (dates, money with Indian grouping), i18n core, Field / FieldGrid, Table, Stat, Toast,
-ExcelImportModal, HistoryCard, ApprovalTimeline, ApprovalLevelsEditor, ModuleSettings.
+## Stays in the product until a second product needs it
+`ApprovalTimeline`, `LevelsEditor`, `ModuleSettings` (VendorGate) and Quayly's own approval levels: today each is used by
+one product only and depends on that product's data. They move into the kit the first time a second product needs the
+same screen (Integrata Standard: a need a second product has goes into a kit first).
+
+## Next
+An i18n core (one `t()` with plural rules and right-to-left) once a second product has screens in another language.
