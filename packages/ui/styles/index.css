@@ -1,0 +1,7 @@
+/* @integrata/ui — import once at the top of the app, before the product's own CSS:
+   import '@integrata/ui/styles.css'; */
+@import './tokens.css';
+@import './fonts.css';
+@import './base.css';
+@import './components.css';
+@import './badges.css';

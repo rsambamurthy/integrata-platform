@@ -1,0 +1,11 @@
+/* @integrata/ui — base layer: page, type and focus. Values follow VendorGate (the reference). */
+:root { color: var(--ig-ink); background: var(--ig-bg); font-size: 14px; line-height: 1.5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ig-bg); }
+body, input, textarea, select, button { font-family: var(--ig-font); }
+[dir='rtl'] body, [dir='rtl'] input, [dir='rtl'] textarea, [dir='rtl'] select, [dir='rtl'] button { font-family: var(--ig-font-rtl); }
+h1, h2, .af-product { font-family: var(--ig-font-head); letter-spacing: -.01em; }
+[dir='rtl'] h1, [dir='rtl'] h2 { font-family: 'IBM Plex Sans Arabic', var(--ig-font-head); letter-spacing: 0; }
+a { color: var(--ig-brand); }
+:focus-visible { outline: 2px solid var(--ig-brand); outline-offset: 2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
