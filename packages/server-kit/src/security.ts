@@ -48,9 +48,9 @@ export function csrfGuard(opts: { exempt?: (path: string, req: Request) => boole
 }
 
 /** GET /api/health: 200 when `check` (e.g. a database ping) succeeds, 503 otherwise. Used by Railway and load balancers. */
-export function healthHandler(opts: { check?: () => Promise<unknown>; version?: string } = {}): RequestHandler {
+export function healthHandler(opts: { check?: () => Promise<unknown>; version?: string; info?: Record<string, unknown> } = {}): RequestHandler {
   return async (_req, res) => {
-    try { await opts.check?.(); res.json({ ok: true, version: opts.version ?? process.env.APP_VERSION ?? 'dev' }); }
+    try { await opts.check?.(); res.json({ ok: true, version: opts.version ?? process.env.APP_VERSION ?? 'dev', ...opts.info }); }
     catch { res.status(503).json({ ok: false, error: 'database unavailable' }); }
   };
 }

@@ -10,4 +10,4 @@ export { PageHeader, Card, Field, FieldGrid, Table, Stat, StatGrid, type Column,
 export { ToastProvider, useToast, type ToastType } from './Toast.js';
 export { HistoryCard, type HistoryRow } from './HistoryCard.js';
 export { ExcelImportModal, type ImportResult } from './ExcelImport.js';
-export { TwoStepCard, OtpInput, type TwoStepApi } from './TwoStep.js';
+export { TwoStepCard, TwoStepSetup, RecoveryCodes, OtpInput, type TwoStepApi } from './TwoStep.js';

@@ -55,6 +55,26 @@ describe('security and errors', () => {
     expect((await request(app()).get('/api/many')).body.details.length).toBe(20);
     expect((await request(app()).get('/api/down')).status).toBe(503);
   });
+  it('translates messages and details, maps product errors, explains upload errors', async () => {
+    const a = express();
+    a.get('/x/zod', ah(async () => { validate(z.object({ name: z.string({ message: 'Name is required' }) }), {}); }));
+    a.get('/x/mine', ah(async () => { throw new Error('No values to set'); }));
+    a.get('/x/upload', ah(async () => { throw Object.assign(new Error('File too large'), { name: 'MulterError', code: 'LIMIT_FILE_SIZE' }); }));
+    a.use(errorHandler({
+      translate: (m, req) => (req.get('x-lang') === 'ar' ? `ar:${m}` : m),
+      map: (e) => (e instanceof Error && e.message === 'No values to set' ? new HttpError(400, 'Nothing to change.') : undefined),
+    }));
+    const z1 = await request(a).get('/x/zod').set('X-Lang', 'ar');
+    expect(z1.body.error).toBe('ar:Name is required');
+    expect(z1.body.details[0].message).toBe('ar:Name is required');
+    expect((await request(a).get('/x/mine')).body).toEqual({ error: 'Nothing to change.' });
+    expect((await request(a).get('/x/upload')).body).toEqual({ error: 'The file is too large.' });
+  });
+  it('adds product facts to the health answer', async () => {
+    const a = express();
+    a.get('/h', healthHandler({ version: '1', info: { mode: 'cloud' } }));
+    expect((await request(a).get('/h')).body).toEqual({ ok: true, version: '1', mode: 'cloud' });
+  });
   it('rejects bad JSON as the caller’s mistake', async () => {
     const r = await request(app()).post('/api/things').set('X-Requested-With', 'fetch').set('Content-Type', 'application/json').send('{bad');
     expect(r.status).toBe(400);

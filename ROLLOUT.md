@@ -35,9 +35,14 @@ Each step is useful on its own. VendorGate moves first in every step because it 
       mailbox routes, Dockerfile + `/api/health`, `autocannon` in devDependencies
 - [x] Quayly runs with 2 instances: migrations once, one `mail.poll` per minute
 - [ ] Quayly: zod on the business routes (RFQs, quotations, jobs, rate cards…) route by route
-- [ ] VendorGate imports the kit instead of its own copies (logger, errors, security, jobs, TOTP, Excel, `toCsv`)
-      and `TwoStepCard`; then move sessions, permissions engine, audit log, mailer, storage drivers, `defineModule`,
-      `defineAlgorithm`, AI privacy helpers
+- [x] server-kit 0.2: per-job queue policy (default standard, sweeps singleton), health `info`, error handler translates
+      details, maps product errors (`map`) and explains upload errors; ui 0.3.1: `TwoStepSetup`, `RecoveryCodes`,
+      VendorGate's wording ("two-factor authentication")
+- [x] VendorGate imports the kits instead of its own copies: logger, `HttpError` / `ah`, error handler, security headers,
+      no-store, CSRF guard, `/api/health`, pg-boss queue, TOTP, Excel helpers, `toCsv`, LibreOffice; My account and the
+      platform console's enrolment use the kit's two-factor pieces — 28 browser tests pass, My account identical
+- [ ] Then move sessions, permissions engine, audit log, mailer, storage drivers, `defineModule`, `defineAlgorithm`,
+      AI privacy helpers
 - [ ] Add a tenant-context interface that works for both shared-table and schema-per-tenant
 
 ## Step 4 — `@integrata/api-kit`

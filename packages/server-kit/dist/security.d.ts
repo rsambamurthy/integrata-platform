@@ -22,4 +22,5 @@ export declare function csrfGuard(opts?: {
 export declare function healthHandler(opts?: {
     check?: () => Promise<unknown>;
     version?: string;
+    info?: Record<string, unknown>;
 }): RequestHandler;
