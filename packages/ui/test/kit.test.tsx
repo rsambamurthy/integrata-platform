@@ -2,7 +2,7 @@ import { describe, expect, it, beforeEach } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import fs from 'node:fs';
-import { AppFrame, Alert, Badge, Button, Pager, monogram, humanize, applyBranding, setProduct, configureUi, kt, ICONS } from '../src/index';
+import { AppFrame, Modal, Alert, Badge, Button, Pager, monogram, humanize, applyBranding, setProduct, configureUi, kt, ICONS } from '../src/index';
 
 describe('format', () => {
   it('makes monograms', () => {
@@ -67,6 +67,11 @@ describe('components', () => {
     expect(renderToStaticMarkup(<Button busy>Save</Button>)).toContain('disabled=""');
     expect(renderToStaticMarkup(<Badge tone="success">Approved</Badge>)).toBe('<span class="badge badge-success">Approved</span>');
     expect(renderToStaticMarkup(<Alert kind="error">x</Alert>)).toContain('role="alert"');
+  });
+  it('sizes modals', () => {
+    expect(renderToStaticMarkup(<Modal title="T" onClose={() => {}}>x</Modal>)).toContain('class="modal "');
+    expect(renderToStaticMarkup(<Modal title="T" wide onClose={() => {}}>x</Modal>)).toContain('modal-wide');
+    expect(renderToStaticMarkup(<Modal title="T" size="xl" onClose={() => {}}>x</Modal>)).toContain('modal-xl');
   });
   it('pages only when needed', () => {
     expect(renderToStaticMarkup(<Pager page={1} pageSize={50} total={20} onPage={() => {}} />)).toBe('');

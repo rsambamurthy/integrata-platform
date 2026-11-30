@@ -1,8 +1,10 @@
 import { useEffect, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { kt } from './text.js';
 
-/** Dialog with a coloured header, body and optional footer. Escape or a click outside closes it. */
-export function Modal({ title, onClose, children, footer, wide }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
+/** Dialog with a coloured header, body and optional footer. Escape or a click outside closes it.
+ *  Widths: normal 620px, `wide` 900px, `size="xl"` 1180px (comparisons and side-by-side forms). */
+export function Modal({ title, onClose, children, footer, wide, size }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean; size?: 'normal' | 'wide' | 'xl' }) {
+  const width = size ?? (wide ? 'wide' : 'normal');
   useEffect(() => {
     const h = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', h);
@@ -10,7 +12,7 @@ export function Modal({ title, onClose, children, footer, wide }: { title: strin
   }, [onClose]);
   return (
     <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={`modal ${wide ? 'modal-wide' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
+      <div className={`modal ${width === 'normal' ? '' : `modal-${width}`}`} role="dialog" aria-modal="true" aria-label={title}>
         <div className="modal-head"><h3>{title}</h3><button className="icon-btn" onClick={onClose} aria-label={kt('common.close')}>✕</button></div>
         <div className="modal-body">{children}</div>
         {footer && <div className="modal-foot">{footer}</div>}

@@ -1,11 +1,13 @@
 import { type ButtonHTMLAttributes, type ReactNode } from 'react';
-/** Dialog with a coloured header, body and optional footer. Escape or a click outside closes it. */
-export declare function Modal({ title, onClose, children, footer, wide }: {
+/** Dialog with a coloured header, body and optional footer. Escape or a click outside closes it.
+ *  Widths: normal 620px, `wide` 900px, `size="xl"` 1180px (comparisons and side-by-side forms). */
+export declare function Modal({ title, onClose, children, footer, wide, size }: {
     title: string;
     onClose: () => void;
     children: ReactNode;
     footer?: ReactNode;
     wide?: boolean;
+    size?: 'normal' | 'wide' | 'xl';
 }): import("react").JSX.Element;
 export type AlertKind = 'info' | 'error' | 'success' | 'warning';
 export declare function Alert({ kind, children }: {
