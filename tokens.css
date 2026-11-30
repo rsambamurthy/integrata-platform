@@ -1,0 +1,43 @@
+/* @integrata/ui — design tokens (Integrata Standard §2.2).
+   Values are VendorGate's current ones, renamed to --ig-*. Products set only --ig-accent (and may rely on
+   workspace branding to override --ig-head / --ig-accent / --ig-btn at runtime). */
+:root {
+  /* Frame */
+  --ig-head: #312e81;                 /* Integrata indigo top bar */
+  --ig-accent: #7a210b;               /* product accent — each product overrides */
+  --ig-active: color-mix(in srgb, var(--ig-head) 14%, white);
+  --ig-side-line: #e2e8f0;
+  --ig-soft: #f8fafd;
+
+  /* Ink and surfaces */
+  --ig-ink: #1d1a22;
+  --ig-ink-2: #4a4552;
+  --ig-muted: #6f6a78;
+  --ig-line: #e6e2ea;
+  --ig-line-2: #f0edf3;
+  --ig-bg: #f6f5f8;
+  --ig-card: #ffffff;
+
+  /* Meaning */
+  --ig-success: #1a7f4b; --ig-success-bg: #e7f6ee;
+  --ig-warning: #8a5a00; --ig-warning-bg: #fff4dc;
+  --ig-error:   #b3261e; --ig-error-bg:   #fdecea;
+  --ig-info:    #1f5fa8; --ig-info-bg:    #e9f1fb;
+
+  /* Action */
+  --ig-btn: #2563eb;
+  --ig-focus: #3b82f6;
+
+  /* Shape and type */
+  --ig-radius: 10px;
+  --ig-shadow: 0 1px 2px rgba(20, 10, 30, .06), 0 4px 16px rgba(20, 10, 30, .05);
+  --ig-font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ig-font-size: 14px;
+  --ig-line-height: 1.5;
+}
+
+/* Product accents — a product imports tokens.css, then sets one of these on <html data-product="…"> */
+[data-product="vendorgate"] { --ig-accent: #7a210b; }
+[data-product="quayly"]     { --ig-accent: #0b6efd; }
+[data-product="complydesk"] { --ig-accent: #0f766e; }
+[data-product="creditum"]   { --ig-accent: #7c3aed; }
