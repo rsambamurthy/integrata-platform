@@ -25,13 +25,20 @@ Each step is useful on its own. VendorGate moves first in every step because it 
 - [ ] Rename on screens: VendorGate "Parties" → Business Partners; VendorGate "Vendors" → Suppliers
 
 ## Step 3 — `@integrata/server-kit`
-- [ ] Move from VendorGate: app set-up (helmet, no-store, rate limits, CSRF), `HttpError` + error handler,
-      sessions + MFA, permissions engine, audit log, pg-boss wrapper, pino logger, mailer, storage drivers,
-      `toCsv`, exceljs helpers, `defineModule`, `defineAlgorithm`, AI privacy helpers
+- [x] v0.1 (seeded from VendorGate): pino logger, `HttpError` + error handler + zod `validate`, helmet headers, no-store,
+      CSRF guard, `/api/health`, pg-boss jobs, versioned SQL migrations, TOTP, exceljs helpers (.xls / .ods converted
+      with LibreOffice), LibreOffice conversion, `toCsv` — 20 tests incl. two instances running 20 jobs exactly once
+- [x] `@integrata/ui` 0.3: `TwoStepCard`, `OtpInput` (two-step sign-in screens, CSS from VendorGate)
+- [x] Quayly adopts: CSRF (client sends `X-Requested-With`), security headers, pino (56 `console.*` calls), pg-boss for its
+      5 timers, exceljs instead of `xlsx`, versioned migrations (`server/migrations/{platform,tenant}`), staff MFA like
+      VendorGate (each user; admin can require it and reset it), zod on sign-in, sign-up, users, roles, security and
+      mailbox routes, Dockerfile + `/api/health`, `autocannon` in devDependencies
+- [x] Quayly runs with 2 instances: migrations once, one `mail.poll` per minute
+- [ ] Quayly: zod on the business routes (RFQs, quotations, jobs, rate cards…) route by route
+- [ ] VendorGate imports the kit instead of its own copies (logger, errors, security, jobs, TOTP, Excel, `toCsv`)
+      and `TwoStepCard`; then move sessions, permissions engine, audit log, mailer, storage drivers, `defineModule`,
+      `defineAlgorithm`, AI privacy helpers
 - [ ] Add a tenant-context interface that works for both shared-table and schema-per-tenant
-- [ ] Quayly adopts: CSRF, staff MFA, zod on routes, pino, pg-boss for its 5 timers, exceljs instead of xlsx,
-      versioned migrations, Dockerfile + `/api/health`; remove `autocannon` from runtime dependencies
-- [ ] Quayly runs with 2 replicas without duplicate reminders
 
 ## Step 4 — `@integrata/api-kit`
 - [ ] Move from VendorGate: API keys, Bearer middleware, webhook signer and delivery log

@@ -108,7 +108,7 @@ Same model in every product (as VendorGate and Quayly already do):
 | Runtime | Node 20+ |
 | Language | **TypeScript, `strict: true`**, server and web. Existing JavaScript is converted file by file; new files are `.ts`/`.tsx`. |
 | Server | Express 4 through `@integrata/server-kit` |
-| Database | PostgreSQL; **Drizzle ORM** with **versioned migrations** (`drizzle-kit generate`), run on deploy |
+| Database | PostgreSQL; **Drizzle ORM** with **versioned migrations** (`drizzle-kit generate`), run on deploy; products not on Drizzle yet use the server kit's `runMigrations` (numbered SQL files, recorded per schema) |
 | Validation | **zod** on every request body, query and external payload |
 | Jobs | **pg-boss** (one job runs once, even with several instances). No `setInterval` for business work. |
 | Logs | **pino** (JSON in production), request id on every line |
