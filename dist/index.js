@@ -10,4 +10,4 @@ export { PageHeader, Card, Field, FieldGrid, Table, Stat, StatGrid } from './lay
 export { ToastProvider, useToast } from './Toast.js';
 export { HistoryCard } from './HistoryCard.js';
 export { ExcelImportModal } from './ExcelImport.js';
-export { TwoStepCard, OtpInput } from './TwoStep.js';
+export { TwoStepCard, TwoStepSetup, RecoveryCodes, OtpInput } from './TwoStep.js';
