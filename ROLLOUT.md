@@ -7,7 +7,7 @@ Each step is useful on its own. VendorGate moves first in every step because it 
 - [x] Tokens file `packages/ui/tokens.css` (VendorGate's values as `--ig-*`)
 - [x] CLAUDE.md snippet for product repos
 - [x] Create GitHub repo `rsambamurthy/integrata-platform` and push this folder
-- [ ] Add the snippet to the top of CLAUDE.md in VOB and logistics
+- [x] Add the snippet to the top of CLAUDE.md in VOB and logistics
 - [ ] Save the `integrata-standards` skill so every build session loads it
 
 ## Step 2 — `@integrata/ui`
