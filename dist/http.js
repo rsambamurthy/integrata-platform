@@ -68,10 +68,13 @@ export function errorHandler(opts = {}) {
             return res.status(400).json({ error: tx('The request could not be read.') });
         if (err instanceof URIError || (e?.status === 400 && /decode param/i.test(e?.message ?? '')))
             return res.status(400).json({ error: tx('The address is not valid.') });
-        // Errors that carry their own 4xx status are the caller's mistake and safe to show.
+        // Errors that carry their own 4xx status are the caller's mistake and safe to show (e.g. the API kit's ApiError,
+        // which also carries a code and details).
         const status = e?.status ?? e?.statusCode;
-        if (status && status >= 400 && status < 500 && e?.message)
-            return res.status(status).json({ error: tx(e.message) });
+        if (status && status >= 400 && status < 500 && e?.message) {
+            const x = err;
+            return res.status(status).json({ error: tx(e.message), ...(typeof x.code === 'string' ? { code: x.code } : {}), ...(x.details !== undefined ? { details: txDetails(x.details) } : {}) });
+        }
         log.error({ err, url: req.originalUrl, method: req.method }, 'unhandled error');
         res.status(500).json({ error: tx('Something went wrong. Please try again.') });
     };

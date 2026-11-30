@@ -1,6 +1,6 @@
 {
   "name": "@integrata/server-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Integrata server kit: Express security, errors, validation, logs, background jobs, Excel, CSV and two-step sign-in for every Integratatech.ai product",
   "license": "UNLICENSED",
   "type": "module",
