@@ -1,0 +1,7 @@
+/* Badges by meaning (Integrata Standard §2.4). Products map their status codes to these. */
+.badge-neutral { background: var(--ig-line-2); color: var(--ig-ink-2); }
+.badge-info    { background: var(--ig-info-bg); color: var(--ig-info); }
+.badge-success { background: var(--ig-success-bg); color: var(--ig-success); }
+.badge-warning { background: var(--ig-warning-bg); color: var(--ig-warning); }
+.badge-error   { background: var(--ig-error-bg); color: var(--ig-error); }
+.badge-accent  { background: color-mix(in srgb, var(--ig-accent) 12%, white); color: var(--ig-accent); }
