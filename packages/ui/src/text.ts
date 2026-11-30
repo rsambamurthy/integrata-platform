@@ -17,14 +17,26 @@ const EN: Record<string, string> = {
   'frame.collapse': 'Collapse menu',
   'frame.expand': 'Expand menu',
   'frame.navigation': 'Navigation',
+  'history.title': 'History',
+  'history.empty': 'Nothing yet.',
+  'table.empty': 'Nothing here yet',
 };
 
-let translate: Translate | null = null;
+/** A product's own date writer (e.g. Arabic dates); return undefined to use the kit's. */
+export type DateFormatter = (value: string | number | Date, withTime: boolean) => string | undefined;
 
-/** Plug in the product's translator. Keys it does not know fall back to the kit's English. */
-export function configureUi(opts: { t?: Translate }) {
+let translate: Translate | null = null;
+let dates: DateFormatter | null = null;
+
+/** Plug in the product's translator and, if it has one, its own date writer. Keys the translator does not know fall
+ *  back to the kit's English. */
+export function configureUi(opts: { t?: Translate; formatDate?: DateFormatter }) {
   translate = opts.t ?? null;
+  dates = opts.formatDate ?? null;
 }
+
+/** Used by fmtDate / fmtDateTime. */
+export const customDate = (value: string | number | Date, withTime: boolean) => dates?.(value, withTime);
 
 /** Kit text lookup: the product's translation if it has one, otherwise English. */
 export function kt(key: string): string {
