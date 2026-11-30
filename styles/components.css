@@ -140,3 +140,13 @@ a.af-user-chip:hover, a.af-user-chip.active { background: rgba(255,255,255,.2); 
 @media (max-width: 900px) { .af-search { display: none; } }
 .af-tag { text-transform: uppercase; letter-spacing: .04em; }
 .af-single .af-tag { background: var(--ig-active); color: var(--ig-accent); font-weight: 700; }
+/* Two-step sign-in (TwoStepCard, OtpInput) */
+.otp-input { font-size: 26px; letter-spacing: 12px; text-align: center; font-family: ui-monospace, monospace; padding: 12px; margin: 6px 0 2px; }
+.recovery-codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px 12px; background: var(--ig-line-2); padding: 14px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; font-family: ui-monospace, monospace; }
+.mfa-setup { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.mfa-setup img { border: 1px solid var(--ig-line); border-radius: 8px; }
+.mfa-setup ol { margin: 0; padding-inline-start: 18px; }
+.mfa-setup .stack { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 8px; }
+.mfa-setup code { overflow-wrap: anywhere; }
+.inline-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.inline-form input { width: auto; flex: 1; min-width: 140px; }
