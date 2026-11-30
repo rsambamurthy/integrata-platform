@@ -1,0 +1,66 @@
+// Versioned SQL migrations: files named NNN_what.sql run once each, in order, recorded in schema_migrations.
+// The table lives in the connection's current schema, so schema-per-tenant products call this once per schema.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+const FILE_RE = /^(\d{3,})_([a-z0-9_]+)\.sql$/;
+/** The migration files in a folder, oldest first. Refuses badly named or duplicated versions. */
+export function migrationFiles(dir) {
+    const out = [];
+    for (const file of fs.readdirSync(dir).sort()) {
+        if (!file.endsWith('.sql'))
+            continue;
+        const m = FILE_RE.exec(file);
+        if (!m)
+            throw new Error(`Migration file name must look like 001_what.sql: ${file}`);
+        if (out.some((x) => x.version === m[1]))
+            throw new Error(`Two migrations share version ${m[1]}`);
+        const sql = fs.readFileSync(path.join(dir, file), 'utf8');
+        out.push({ version: m[1], name: m[2], file, sql, checksum: createHash('sha256').update(sql).digest('hex') });
+    }
+    return out;
+}
+/**
+ * Run the pending migrations from `dir` on one connection (use a dedicated client, not a pool:
+ * the lock and each file's transaction need the same session). Returns the versions applied.
+ */
+export async function runMigrations(client, dir, opts = {}) {
+    const files = migrationFiles(dir);
+    const lock = opts.lockKey ?? 'migrations';
+    await client.query('SELECT pg_advisory_lock(hashtext($1))', [lock]);
+    try {
+        await client.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
+      version TEXT PRIMARY KEY, name TEXT NOT NULL, checksum TEXT NOT NULL, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
+        const done = new Map((await client.query('SELECT version, checksum FROM schema_migrations')).rows.map((r) => [r.version, r.checksum]));
+        const applied = [];
+        for (const m of files) {
+            const was = done.get(m.version);
+            if (was) {
+                if (was !== m.checksum) {
+                    const msg = `Migration ${m.file} was changed after it ran (${lock}); add a new migration instead`;
+                    if (opts.onChanged === 'warn')
+                        opts.logger?.warn(msg);
+                    else
+                        throw new Error(msg);
+                }
+                continue;
+            }
+            await client.query('BEGIN');
+            try {
+                await client.query(m.sql);
+                await client.query('INSERT INTO schema_migrations(version, name, checksum) VALUES ($1, $2, $3)', [m.version, m.name, m.checksum]);
+                await client.query('COMMIT');
+            }
+            catch (e) {
+                await client.query('ROLLBACK');
+                throw new Error(`Migration ${m.file} failed (${lock}): ${e.message}`);
+            }
+            applied.push(m.version);
+            opts.logger?.info({ lock, migration: m.file }, 'migration applied');
+        }
+        return applied;
+    }
+    finally {
+        await client.query('SELECT pg_advisory_unlock(hashtext($1))', [lock]);
+    }
+}
