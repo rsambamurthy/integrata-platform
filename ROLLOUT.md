@@ -17,10 +17,10 @@ Each step is useful on its own. VendorGate moves first in every step because it 
 - [x] VendorGate imports the kit — 30 staff pages, modal, rail and phone drawer identical before/after; 28 browser tests pass
 - [ ] v0.2: formatters with locale, i18n core, Field / FieldGrid, Table, Stat, Toast, `ExcelImportModal`, `HistoryCard`,
       `ApprovalTimeline`, `LevelsEditor`, `ModuleSettings`
-- [ ] Quayly: replace `AppFrame.jsx`, `ui.jsx`, `styles.css` frame/buttons/alerts/modal/table with the kit;
-      map alert colours to meanings (red→error, green→success, amber→warning, blue→info); Inter font
-- [ ] Rename on screens: Settings → Administration; Business Partners stays; VendorGate "Parties" → Business Partners;
-      VendorGate "Vendors" → Suppliers
+- [x] Quayly: copied `AppFrame.jsx` / `NavIcon.jsx` and frame / button / alert / modal / tab / badge CSS replaced by the kit;
+      alert and button classes renamed by meaning; IBM Plex Sans / Rubik; wide dialogs use `Modal size="xl"` (kit 0.1.1)
+- [ ] Decide: Quayly's Business Partners and Pricing groups — keep beside Administration, or move inside it (Standard)
+- [ ] Rename on screens: VendorGate "Parties" → Business Partners; VendorGate "Vendors" → Suppliers
 
 ## Step 3 — `@integrata/server-kit`
 - [ ] Move from VendorGate: app set-up (helmet, no-store, rate limits, CSRF), `HttpError` + error handler,
