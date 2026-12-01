@@ -2,7 +2,8 @@
  * OpenAPI 3.1 for a product's public API, generated from the same zod schemas the routes check (§4.2).
  * Publish it at /api/v1/openapi.json; a CI test compares it with the last released file to catch breaking changes.
  */
-import type { ZodTypeAny } from 'zod';
+import { type ZodType } from 'zod';
+type ZodTypeAny = ZodType;
 export interface ApiRoute {
     method: 'get' | 'post' | 'put' | 'patch' | 'delete';
     /** Express style: /purchase-orders/:poNumber */
@@ -78,3 +79,4 @@ export declare function openApi(o: {
 };
 /** Breaking changes between two OpenAPI files: a removed path or method, or a new required field or parameter. */
 export declare function breakingChanges(before: ReturnType<typeof openApi>, after: ReturnType<typeof openApi>): string[];
+export {};

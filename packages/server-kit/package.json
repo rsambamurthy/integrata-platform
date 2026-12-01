@@ -1,6 +1,6 @@
 {
   "name": "@integrata/server-kit",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Integrata server kit: Express security, errors, validation, logs, background jobs, Excel, CSV and two-step sign-in for every Integratatech.ai product",
   "license": "UNLICENSED",
   "type": "module",
@@ -31,7 +31,7 @@
     "pg-boss": "^12.35.1",
     "pino": "^10.3.1",
     "qrcode": "^1.5.4",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "express": "^4.21.0"

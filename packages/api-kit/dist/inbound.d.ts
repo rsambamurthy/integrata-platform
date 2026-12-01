@@ -18,21 +18,7 @@ export declare const Envelope: z.ZodObject<{
     tenant: z.ZodString;
     occurredAt: z.ZodString;
     data: z.ZodUnknown;
-}, "strip", z.ZodTypeAny, {
-    id: string;
-    event: string;
-    product: string;
-    tenant: string;
-    occurredAt: string;
-    data?: unknown;
-}, {
-    id: string;
-    event: string;
-    product: string;
-    tenant: string;
-    occurredAt: string;
-    data?: unknown;
-}>;
+}, z.core.$strip>;
 export interface InboundLink {
     secret: string;
 }

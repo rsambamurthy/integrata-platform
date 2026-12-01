@@ -2,8 +2,8 @@
  * OpenAPI 3.1 for a product's public API, generated from the same zod schemas the routes check (§4.2).
  * Publish it at /api/v1/openapi.json; a CI test compares it with the last released file to catch breaking changes.
  */
-import type { ZodTypeAny } from 'zod';
-import { zodToJsonSchema } from 'zod-to-json-schema';
+import { z, type ZodType } from 'zod';
+type ZodTypeAny = ZodType;
 
 export interface ApiRoute {
   method: 'get' | 'post' | 'put' | 'patch' | 'delete';
@@ -20,7 +20,8 @@ export interface ApiRoute {
   idempotent?: boolean;
 }
 
-const schemaOf = (z: ZodTypeAny) => { const { $schema: _s, ...rest } = zodToJsonSchema(z, { target: 'openApi3', $refStrategy: 'none' }) as Record<string, unknown>; return rest; };
+/** What a caller sends (input): defaults are optional, coerced values take their input type. OpenAPI 3.0 style (`nullable`). */
+const schemaOf = (s: ZodTypeAny) => { const { $schema: _s, ...rest } = z.toJSONSchema(s, { target: 'openapi-3.0', io: 'input', unrepresentable: 'any', reused: 'inline' }) as Record<string, unknown>; return rest; };
 
 const ERROR = { type: 'object', required: ['error'], properties: { error: { type: 'string', description: 'A plain sentence' }, code: { type: 'string', description: 'MACHINE_CODE' }, details: { type: 'array', maxItems: 20, items: {} } } };
 
