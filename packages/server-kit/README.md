@@ -65,5 +65,9 @@ A message written in a schema always wins.
   and the ID token and returns `{ sub, email, emailVerified, name, org: { id, name, role }, amr, idToken, next }`;
   `logoutUrl({ idToken })` signs out of Integrata too. Errors are `IntegrataSignInError` (401, plain English).
   Tested end to end by the account service's tests (`apps/account/server/tests/oidc.test.ts`).
+- `matchIntegrataUser(who, hooks)` (0.5.1) — the same rules in every product for who may sign in: workspace by company,
+  user by account, else once by confirmed email (never taking over another account's user), nobody created, disabled
+  refused, two-step required when the workspace requires it (`usedTwoStep`). `companyToLink(who)` — only owners and
+  administrators of the Integrata company link a workspace.
 - `rateLimit({ windowMs, max, key })` (429 + Retry-After, code `RATE_LIMITED`) and `failureLimit()` (counts failures
   only) — in memory, per instance; lifted from Quayly.
