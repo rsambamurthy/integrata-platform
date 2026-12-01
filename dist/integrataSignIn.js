@@ -18,10 +18,11 @@ import * as oidc from 'openid-client';
 export const PENDING_COOKIE = 'ig_signin';
 export class IntegrataSignInError extends Error {
     code;
-    status = 401;
-    constructor(message, code = 'INTEGRATA_SIGN_IN') {
+    status;
+    constructor(message, code = 'INTEGRATA_SIGN_IN', status = 401) {
         super(message);
         this.code = code;
+        this.status = status;
     }
 }
 export function integrataSignIn(opts) {
@@ -99,4 +100,55 @@ export function integrataSignIn(opts) {
             return oidc.buildEndSessionUrl(c, params).href;
         },
     };
+}
+/* ---------- The product's side: which workspace and which user (same rules in every product) ---------- */
+const TWO_STEP = new Set(['otp', 'mfa']);
+/** Did the person use two-step sign-in at Integrata (authenticator or recovery code)? */
+export const usedTwoStep = (who) => who.amr.some((a) => TWO_STEP.has(a));
+/**
+ * Linking a workspace to the company the administrator signed in with: only owners and administrators of the Integrata
+ * company may. Returns the company. The product checks that no other workspace has it and stores `org.id`.
+ */
+export function companyToLink(who) {
+    if (!who.org)
+        throw new IntegrataSignInError('Your Integrata account is not part of a company.', 'NO_COMPANY', 400);
+    if (who.org.role === 'MEMBER')
+        throw new IntegrataSignInError(`Only an owner or administrator of ${who.org.name} on Integrata can link it.`, 'FORBIDDEN', 403);
+    return who.org;
+}
+/**
+ * Finds the workspace and the user for someone who signed in with Integrata. People are matched by their Integrata
+ * account (`sub`) once linked, else the first time by their confirmed email address (never taking over a user already
+ * linked to another account). Nobody is created: people are still added to the workspace by its administrators.
+ * A workspace that requires two-step sign-in accepts only sign-ins done with two-step at Integrata.
+ */
+export async function matchIntegrataUser(who, p) {
+    if (!who.org)
+        throw new IntegrataSignInError('Your Integrata account is not part of a company yet.', 'NO_COMPANY', 403);
+    const workspace = await p.workspaceFor(who.org.id);
+    if (!workspace)
+        throw new IntegrataSignInError(`${who.org.name} isn’t linked to a ${p.product} workspace yet. An administrator links it under Administration → Sign-in.`, 'NOT_LINKED', 403);
+    let user = await p.userBySub(workspace, who.sub);
+    if (!user && who.emailVerified) {
+        const byEmail = await p.userByEmail(workspace, who.email);
+        const sub = byEmail && p.subOf(byEmail);
+        if (byEmail && (!sub || sub === who.sub)) {
+            user = byEmail;
+            if (!sub)
+                await p.link(workspace, byEmail, who.sub);
+        }
+    }
+    if (!user) {
+        await p.refused?.(workspace, 'no user');
+        throw new IntegrataSignInError(`${who.email} doesn’t have access to this workspace yet. Ask your administrator to add you.`, 'NO_USER', 403);
+    }
+    if (p.disabled(user)) {
+        await p.refused?.(workspace, 'disabled');
+        throw new IntegrataSignInError('Your access has been switched off. Ask your administrator.', 'DISABLED', 403);
+    }
+    if (p.requiresTwoStep(workspace) && !usedTwoStep(who)) {
+        await p.refused?.(workspace, 'two-step');
+        throw new IntegrataSignInError('This workspace requires two-step sign-in. Turn it on in your Integrata account (My account → Two-factor authentication), then sign in again.', 'NEEDS_MFA', 403);
+    }
+    return { workspace, user };
 }

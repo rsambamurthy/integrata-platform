@@ -12,4 +12,4 @@ export { z } from 'zod';
 export { plainMessage, usePlainMessages } from './zodMessages.js';
 import { usePlainMessages as install } from './zodMessages.js';
 install();
-export { integrataSignIn, IntegrataSignInError, PENDING_COOKIE } from './integrataSignIn.js';
+export { integrataSignIn, IntegrataSignInError, PENDING_COOKIE, matchIntegrataUser, companyToLink, usedTwoStep } from './integrataSignIn.js';

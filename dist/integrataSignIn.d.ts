@@ -31,7 +31,7 @@ export interface IntegrataIdentity {
 export declare class IntegrataSignInError extends Error {
     code: string;
     status: number;
-    constructor(message: string, code?: string);
+    constructor(message: string, code?: string, status?: number);
 }
 export declare function integrataSignIn(opts: IntegrataSignInOptions): {
     /**
@@ -56,3 +56,37 @@ export declare function integrataSignIn(opts: IntegrataSignInOptions): {
     }): Promise<string>;
 };
 export type IntegrataSignIn = ReturnType<typeof integrataSignIn>;
+/** Did the person use two-step sign-in at Integrata (authenticator or recovery code)? */
+export declare const usedTwoStep: (who: Pick<IntegrataIdentity, "amr">) => boolean;
+/**
+ * Linking a workspace to the company the administrator signed in with: only owners and administrators of the Integrata
+ * company may. Returns the company. The product checks that no other workspace has it and stores `org.id`.
+ */
+export declare function companyToLink(who: IntegrataIdentity): {
+    id: string;
+    name: string;
+    role: "OWNER" | "ADMIN" | "MEMBER";
+};
+/**
+ * Finds the workspace and the user for someone who signed in with Integrata. People are matched by their Integrata
+ * account (`sub`) once linked, else the first time by their confirmed email address (never taking over a user already
+ * linked to another account). Nobody is created: people are still added to the workspace by its administrators.
+ * A workspace that requires two-step sign-in accepts only sign-ins done with two-step at Integrata.
+ */
+export declare function matchIntegrataUser<W, U>(who: IntegrataIdentity, p: {
+    /** The product's name, for messages ("isn't linked to a VendorGate workspace"). */
+    product: string;
+    workspaceFor: (orgId: string) => Promise<W | undefined>;
+    userBySub: (w: W, sub: string) => Promise<U | undefined>;
+    userByEmail: (w: W, email: string) => Promise<U | undefined>;
+    subOf: (u: U) => string | null | undefined;
+    /** Store `sub` on the user (first sign-in). */
+    link: (w: W, u: U, sub: string) => Promise<void>;
+    disabled: (u: U) => boolean;
+    requiresTwoStep: (w: W) => boolean;
+    /** Called with the reason when the sign-in is refused after the workspace is known (for the audit log). */
+    refused?: (w: W, reason: 'no user' | 'disabled' | 'two-step') => Promise<void>;
+}): Promise<{
+    workspace: W;
+    user: U;
+}>;
