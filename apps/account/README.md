@@ -30,6 +30,12 @@ npm test                    # needs Postgres; TEST_DATABASE_URL or postgresql://
 
 Schema changes: edit `server/src/db/schema.ts`, then `npx drizzle-kit generate --name <what>`. Migrations run on start.
 
+## All three locally
+
+`scripts/three-apps.mjs` (Playwright) runs the whole journey against the account service on 127.0.0.1:4300, VendorGate on
+localhost:4400 and Quayly on localhost:4500: an Integrata account is created, the administrator links both workspaces,
+then a fresh browser signs in once at Integrata and enters VendorGate and Quayly without a password.
+
 ## Deploying (Railway)
 
 Service from this repository, Dockerfile `apps/account/Dockerfile` (build context = repository root, see `railway.json`),

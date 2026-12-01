@@ -70,7 +70,18 @@ Each step is useful on its own. VendorGate moves first in every step because it 
       `z.toJSONSchema`); the zod 3 audit exception is gone
 
 ## Step 5 — Platform layer
-- [ ] One sign-in across products (SSO between Integrata products), shared tenants and plans
+- [x] One sign-in across products — phase 1 (December 2026):
+  - Integrata account service `apps/account` (OpenID Connect provider; companies, people, memberships, sign-up, email
+    confirmation, password reset, two-step sign-in a company can require, invitations, roles, audit log). One company per
+    customer; a person can belong to several and picks one per product.
+  - server-kit 0.5: `integrataSignIn`, `integrataRoutes`, `matchIntegrataUser`, `companyToLink`, `rateLimit`; ui 0.4:
+    `PublicPage`.
+  - VendorGate and Quayly: "Sign in with Integrata", workspace ↔ company link (Administration → Sign-in / Users),
+    passwords for everyone / administrators / nobody, two-step honoured. Checked end to end with all three running
+    locally (`apps/account/scripts/three-apps.mjs`).
+  - To go live: Railway service + Postgres for `apps/account`, domain `account.integratatech.ai`, product clients in
+    `ACCOUNT_CLIENTS`, `INTEGRATA_*` variables in VendorGate and Quayly (needs the product owner's go-ahead).
+- [ ] Shared tenants and plans: the company as the customer in every product (phase 2, with billing)
 - [ ] One Razorpay billing service with GST invoices (VendorGate's), used by every product
 - [ ] One platform console for Integrata admins
 - [ ] Bring ComplyDesk, Creditum, design-studio and the ERP onto the kits

@@ -103,6 +103,8 @@ export function InteractionPage() {
     setD(x);
     // Already signed in on the account site: carry on without asking.
     if (x.prompt === 'login' && x.user?.verified) { setBusy(true); post(`${base}/login`).then(away, fail); }
+    // Only one company to choose: nothing to ask.
+    if (x.prompt === 'consent' && x.user && x.companies?.length === 1) { setBusy(true); post(`${base}/company`, { companyId: x.companies[0].id }).then(away, fail); }
   }, fail);
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -117,7 +119,7 @@ export function InteractionPage() {
   if (d.prompt === 'consent') return (
     <PublicPage title={`Which company for ${product}?`} sub="You can switch company later from the product.">
       {error && <Alert kind="error">{error.message}</Alert>}
-      {!d.user ? <SignInSteps onDone={load} /> : (
+      {!d.user ? <SignInSteps onDone={load} /> : busy && !error ? <Spinner /> : (
         <ul className="choice-list">
           {d.companies?.map((c) => (
             <li key={c.id}><button type="button" disabled={busy} onClick={() => choose(c.id)}><span className="strong">{c.name}</span><Badge>{roleLabel(c.role)}</Badge></button></li>
