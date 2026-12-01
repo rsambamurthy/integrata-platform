@@ -43,3 +43,9 @@ Build (`npm run build`), commit `dist/`, then from the repo root:
 commit in the products.
 
 Tests: `npm test` (needs Postgres for the jobs and migration tests: `KIT_TEST_DATABASE_URL`).
+
+## `integrata-audit` (CI)
+
+`npx integrata-audit` runs `npm audit` on production dependencies and fails on high or critical advisories, except those
+listed in `audit-allow.json` at the repo root, each with `id`, `package`, `reason` and `until` (YYYY-MM-DD). An exception
+past its date fails the run, so it is looked at again.
