@@ -69,5 +69,7 @@ A message written in a schema always wins.
   user by account, else once by confirmed email (never taking over another account's user), nobody created, disabled
   refused, two-step required when the workspace requires it (`usedTwoStep`). `companyToLink(who)` — only owners and
   administrators of the Integrata company link a workspace.
+- `integrataRoutes(options)` (0.5.2) — the routes every product mounts at `/api/auth/integrata` (`/info`, `/start`,
+  `/link`, `/callback`); the product supplies its session, who may link and how. Needs cookie-parser.
 - `rateLimit({ windowMs, max, key })` (429 + Retry-After, code `RATE_LIMITED`) and `failureLimit()` (counts failures
   only) — in memory, per instance; lifted from Quayly.
