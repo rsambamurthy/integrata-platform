@@ -9,3 +9,6 @@ export { colName, cellValue, sheetTemplate, readSheet, writeWorkbook, sheetForma
   type SheetColumn, type RowError, type ReadSheet, type SheetFormat } from './excel.js';
 export { runMigrations, migrationFiles, type Migration, type MigrateOptions, type SqlClient } from './migrations.js';
 export { z } from 'zod';
+export { plainMessage, usePlainMessages } from './zodMessages.js';
+import { usePlainMessages as install } from './zodMessages.js';
+install();

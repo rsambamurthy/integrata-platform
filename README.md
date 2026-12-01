@@ -49,3 +49,10 @@ Tests: `npm test` (needs Postgres for the jobs and migration tests: `KIT_TEST_DA
 `npx integrata-audit` runs `npm audit` on production dependencies and fails on high or critical advisories, except those
 listed in `audit-allow.json` at the repo root, each with `id`, `package`, `reason` and `until` (YYYY-MM-DD). An exception
 past its date fails the run, so it is looked at again.
+
+## zod 4 (0.4)
+
+The kit uses zod 4 and re-exports it (`z`). Products must use the same major version so there is one copy, which keeps
+`instanceof ZodError` and the shared messages working. When the kit loads, it installs plain-English validation messages
+(`plainMessage`): "Required", "String must contain at least 2 character(s)" and so on, the wording products already used.
+A message written in a schema always wins.

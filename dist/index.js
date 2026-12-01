@@ -8,3 +8,6 @@ export { newTotp, verifyTotp } from './totp.js';
 export { colName, cellValue, sheetTemplate, readSheet, writeWorkbook, sheetFormat, parseCsv, readWorkbook, rowsAsObjects, sheetsAsCsv } from './excel.js';
 export { runMigrations, migrationFiles } from './migrations.js';
 export { z } from 'zod';
+export { plainMessage, usePlainMessages } from './zodMessages.js';
+import { usePlainMessages as install } from './zodMessages.js';
+install();
