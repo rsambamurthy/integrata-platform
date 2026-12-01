@@ -1,0 +1,87 @@
+/* @integrata/ui — page building blocks: page and header, cards, stat tiles, tables, toolbar, form fields and
+   controls, check items, toasts and small utilities. Extracted from VendorGate's styles.css (rule order kept). */
+ .block { display: block; } .strong { font-weight: 600; } .center { text-align: center; }
+.page { padding: 24px 28px 48px; max-width: 1320px; margin: 0 auto; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.page-head p { margin: 0; }
+.head-actions { display: flex; gap: 8px; }
+.card { background: var(--ig-card); border: 1px solid var(--ig-line); border-radius: var(--ig-radius); box-shadow: var(--ig-shadow); }
+.card-title { margin-bottom: 12px; }
+.stat-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.stat { background: #fff; border: 1px solid var(--ig-line); border-radius: var(--ig-radius); padding: 12px 14px; text-align: start; cursor: pointer; font: inherit; display: flex; flex-direction: column; border-top: 3px solid var(--ig-line); }
+.stat:hover { border-color: var(--ig-brand-100); } .stat.active { border-color: var(--ig-brand); box-shadow: 0 0 0 1px var(--ig-brand); }
+.stat-n { font-size: 22px; font-weight: 700; } .stat-l { color: var(--ig-muted); font-size: 12.5px; }
+.toolbar { padding: 12px; border-bottom: 1px solid var(--ig-line); }
+.search { width: 100%; max-width: 360px; }
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: start; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ig-muted); font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--ig-line); background: #fcfbfd; }
+.table td { padding: 12px 14px; border-bottom: 1px solid var(--ig-line-2); vertical-align: top; }
+.table tbody tr { cursor: pointer; } .table tbody tr:hover { background: var(--ig-brand-50); }
+.field-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px 16px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; } .field-wide { grid-column: 1 / -1; }
+.field label { font-size: 12.5px; font-weight: 600; color: var(--ig-ink-2); }
+.req { color: var(--ig-error); }
+input, select, textarea { font: inherit; color: var(--ig-ink); background: #fff; border: 1px solid #d6d1dc; border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ig-brand); box-shadow: 0 0 0 3px var(--ig-brand-100); }
+.has-error input, .has-error select, .has-error textarea { border-color: var(--ig-error); }
+.field-error { color: var(--ig-error); font-size: 12px; } .field-help { color: var(--ig-muted); font-size: 12px; } @media (max-width: 1100px) {
+  .stat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } } @media (max-width: 760px) {
+  .page { padding: 16px 16px 40px; }
+  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.section-card { margin-bottom: 16px; } .section-card h3 { margin-bottom: 6px; }
+.table.static tbody tr { cursor: default; } .table.static tbody tr:hover { background: transparent; }
+.check-item { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; } .check-item input { width: auto; margin-top: 3px; accent-color: var(--ig-brand); }
+.card-title h3 { margin: 0; }
+.check-item input, .check-item input[type=radio] { flex: none; width: 16px; height: 16px; }
+.table.compact th, .table.compact td { padding: 8px 10px; }
+.toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.toolbar h3 { margin: 0; font-size: 15px; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ig-ink); color: #fff; padding: 10px 16px; border-radius: 8px; box-shadow: var(--ig-shadow); z-index: 60; font-size: 13.5px; }
+.toolbar select { width: auto; }
+fieldset.field { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
+fieldset.field legend { font-weight: 600; font-size: 13px; padding: 0; margin-bottom: 6px; }
+.card { border-color: var(--ig-line); box-shadow: none; }
+.page-head h1 { color: #0f172a; font-weight: 700; }
+.field label, fieldset.field legend { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ig-muted); }
+input, select, textarea { color: var(--ig-ink); border: 1px solid var(--ig-line); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]), select { min-height: 40px; }
+input:focus, select:focus, textarea:focus { border-color: var(--ig-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ig-focus) 15%, transparent); }
+input:disabled, select:disabled, textarea:disabled { background: #f8fafc; color: var(--ig-muted); }
+.field-help { color: #94a3b8; font-size: 11.5px; }
+.field-error { font-size: 11.5px; }
+.page-head h1 { font-size: 24px; font-weight: 600; }
+.field label { color: #64748b; }
+/* ---- added in 0.2 (not in VendorGate before) ---- */
+/* Stat tiles that are not buttons, a self-sizing grid of them, and tones by meaning */
+.stat.static { cursor: default; } .stat.static:hover { border-color: var(--ig-line); }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.stat-success { border-top-color: var(--ig-success); } .stat-success .stat-n { color: var(--ig-success); }
+.stat-warning { border-top-color: var(--ig-warning); } .stat-warning .stat-n { color: var(--ig-warning); }
+.stat-error { border-top-color: var(--ig-error); } .stat-error .stat-n { color: var(--ig-error); }
+.stat-info { border-top-color: var(--ig-info); } .stat-info .stat-n { color: var(--ig-info); }
+/* Toasts stacked in the corner (ToastProvider) */
+.toasts { position: fixed; bottom: 20px; inset-inline-end: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 60; }
+.toasts .toast { position: static; transform: none; max-width: 420px; }
+.toast-error { background: var(--ig-error); } .toast-success { background: var(--ig-success); }
+/* Field spanning several grid columns */
+.field[data-span] { grid-column: span var(--ig-span, 1); }
+/* Tick boxes and radio buttons keep their natural size inside the full-width form controls above */
+input[type=checkbox], input[type=radio] { width: auto; min-height: 0; padding: 0; accent-color: var(--ig-brand); }
+
+/* Signed-out pages (PublicPage): sign-in, sign-up, reset, invitations. */
+.public-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px;
+  background: radial-gradient(circle at 20% 10%, var(--ig-brand-100), transparent 50%), var(--ig-bg); }
+.public-card { width: 100%; max-width: 440px; padding: 28px; }
+.public-card.wide { max-width: 560px; }
+.public-brand { font-family: var(--ig-font-head); font-weight: 700; color: var(--ig-brand); letter-spacing: .02em; }
+.public-title, .public-card > h1 { margin: 14px 0 4px; font-size: 22px; }
+.public-sub { margin: 0 0 18px; }
+.public-card form { display: flex; flex-direction: column; gap: 14px; }
+.public-card .btn-row { margin-top: 4px; }
+.public-foot { text-align: center; }
+.public-foot a { color: var(--ig-brand); }
+.choice-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.choice-list button { width: 100%; text-align: start; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--ig-line); border-radius: var(--ig-radius); background: var(--ig-card); color: var(--ig-ink); font: inherit; cursor: pointer; }
+.choice-list button:hover, .choice-list button:focus-visible { border-color: var(--ig-brand); background: var(--ig-brand-50); }
