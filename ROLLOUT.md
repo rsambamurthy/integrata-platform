@@ -62,10 +62,12 @@ Each step is useful on its own. VendorGate moves first in every step because it 
 - [x] Next links: readiness notice; freight enquiry from VendorGate → Quayly RFQ → quotation back → accepted in VendorGate →
       job in Quayly; BL / AWB back onto VendorGate's order and shipment notice; freight invoice into VendorGate Invoices
 - [x] Quayly's own outgoing events (replies over the VendorGate link, delivery log, retries)
-- [ ] Quayly `/api/v1` for buyers not on VendorGate: freight enquiries, quotations, bookings, freight invoices
+- [x] Quayly `/api/v1` for buyers not on VendorGate: keys made for one customer; freight enquiries, quotations, accept,
+      bookings, freight invoices (with PDFs), through the same flow as the VendorGate link
 - [x] CI: OpenAPI checks on every pull request in both products; server-kit 0.3.1 `integrata-audit` (exceptions with
       reason and end date in `audit-allow.json`)
-- [ ] Move the kits and products to zod 4 (the zod 3 advisory exception ends 28 Feb 2027)
+- [x] Kits and products on zod 4 (server-kit 0.4.0 keeps plain-English messages, api-kit 0.3.0 OpenAPI from
+      `z.toJSONSchema`); the zod 3 audit exception is gone
 
 ## Step 5 — Platform layer
 - [ ] One sign-in across products (SSO between Integrata products), shared tenants and plans
