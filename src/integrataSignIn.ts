@@ -161,7 +161,7 @@ export async function matchIntegrataUser<W, U>(who: IntegrataIdentity, p: {
   /** Store `sub` on the user (first sign-in). */
   link: (w: W, u: U, sub: string) => Promise<void>;
   disabled: (u: U) => boolean;
-  requiresTwoStep: (w: W) => boolean;
+  requiresTwoStep: (w: W) => boolean | Promise<boolean>;
   /** Called with the reason when the sign-in is refused after the workspace is known (for the audit log). */
   refused?: (w: W, reason: 'no user' | 'disabled' | 'two-step') => Promise<void>;
 }): Promise<{ workspace: W; user: U }> {
@@ -182,7 +182,7 @@ export async function matchIntegrataUser<W, U>(who: IntegrataIdentity, p: {
     await p.refused?.(workspace, 'disabled');
     throw new IntegrataSignInError('Your access has been switched off. Ask your administrator.', 'DISABLED', 403);
   }
-  if (p.requiresTwoStep(workspace) && !usedTwoStep(who)) {
+  if ((await p.requiresTwoStep(workspace)) && !usedTwoStep(who)) {
     await p.refused?.(workspace, 'two-step');
     throw new IntegrataSignInError('This workspace requires two-step sign-in. Turn it on in your Integrata account (My account → Two-factor authentication), then sign in again.', 'NEEDS_MFA', 403);
   }
