@@ -68,3 +68,20 @@ input:disabled, select:disabled, textarea:disabled { background: #f8fafc; color:
 .field[data-span] { grid-column: span var(--ig-span, 1); }
 /* Tick boxes and radio buttons keep their natural size inside the full-width form controls above */
 input[type=checkbox], input[type=radio] { width: auto; min-height: 0; padding: 0; accent-color: var(--ig-brand); }
+
+/* Signed-out pages (PublicPage): sign-in, sign-up, reset, invitations. */
+.public-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px;
+  background: radial-gradient(circle at 20% 10%, var(--ig-brand-100), transparent 50%), var(--ig-bg); }
+.public-card { width: 100%; max-width: 440px; padding: 28px; }
+.public-card.wide { max-width: 560px; }
+.public-brand { font-family: var(--ig-font-head); font-weight: 700; color: var(--ig-brand); letter-spacing: .02em; }
+.public-title, .public-card > h1 { margin: 14px 0 4px; font-size: 22px; }
+.public-sub { margin: 0 0 18px; }
+.public-card form { display: flex; flex-direction: column; gap: 14px; }
+.public-card .btn-row { margin-top: 4px; }
+.public-foot { text-align: center; }
+.public-foot a { color: var(--ig-brand); }
+.choice-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.choice-list button { width: 100%; text-align: start; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--ig-line); border-radius: var(--ig-radius); background: var(--ig-card); color: var(--ig-ink); font: inherit; cursor: pointer; }
+.choice-list button:hover, .choice-list button:focus-visible { border-color: var(--ig-brand); background: var(--ig-brand-50); }
