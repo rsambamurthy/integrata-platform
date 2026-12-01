@@ -83,7 +83,7 @@ export declare function matchIntegrataUser<W, U>(who: IntegrataIdentity, p: {
     /** Store `sub` on the user (first sign-in). */
     link: (w: W, u: U, sub: string) => Promise<void>;
     disabled: (u: U) => boolean;
-    requiresTwoStep: (w: W) => boolean;
+    requiresTwoStep: (w: W) => boolean | Promise<boolean>;
     /** Called with the reason when the sign-in is refused after the workspace is known (for the audit log). */
     refused?: (w: W, reason: 'no user' | 'disabled' | 'two-step') => Promise<void>;
 }): Promise<{

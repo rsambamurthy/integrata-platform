@@ -146,7 +146,7 @@ export async function matchIntegrataUser(who, p) {
         await p.refused?.(workspace, 'disabled');
         throw new IntegrataSignInError('Your access has been switched off. Ask your administrator.', 'DISABLED', 403);
     }
-    if (p.requiresTwoStep(workspace) && !usedTwoStep(who)) {
+    if ((await p.requiresTwoStep(workspace)) && !usedTwoStep(who)) {
         await p.refused?.(workspace, 'two-step');
         throw new IntegrataSignInError('This workspace requires two-step sign-in. Turn it on in your Integrata account (My account → Two-factor authentication), then sign in again.', 'NEEDS_MFA', 403);
     }
