@@ -15,7 +15,9 @@ jobs:
         ports: ['5433:5432']
         options: >-
           --health-cmd "pg_isready -U vendor" --health-interval 5s --health-timeout 5s --health-retries 10
-    defaults: { run: { working-directory: packages/${{ matrix.kit }} } }
+    defaults:
+      run:
+        working-directory: packages/${{ matrix.kit }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,7 +37,9 @@ jobs:
         ports: ['5433:5432']
         options: >-
           --health-cmd "pg_isready -U vendor" --health-interval 5s --health-timeout 5s --health-retries 10
-    defaults: { run: { working-directory: apps/account } }
+    defaults:
+      run:
+        working-directory: apps/account
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
