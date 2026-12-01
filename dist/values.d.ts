@@ -8,27 +8,13 @@ export declare const money: (amount: number | string | null | undefined, currenc
 export declare const Money: z.ZodObject<{
     amount: z.ZodString;
     currency: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    amount: string;
-    currency: string;
-}, {
-    amount: string;
-    currency: string;
-}>;
+}, z.core.$strip>;
 /** ?page=&pageSize= (default 50, max 200) and ?since= (ISO 8601). */
 export declare const ListQuery: z.ZodObject<{
-    page: z.ZodDefault<z.ZodNumber>;
-    pageSize: z.ZodDefault<z.ZodNumber>;
+    page: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
+    pageSize: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
     since: z.ZodOptional<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
-    page: number;
-    pageSize: number;
-    since?: string | undefined;
-}, {
-    page?: number | undefined;
-    pageSize?: number | undefined;
-    since?: string | undefined;
-}>;
+}, z.core.$strip>;
 export declare const pageOf: (q: {
     page: number;
     pageSize: number;

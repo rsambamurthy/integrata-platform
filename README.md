@@ -52,3 +52,8 @@ Build, commit `dist/`, then `git subtree split --prefix packages/api-kit` and pu
 
   `apply` must apply each delivery id once.
 - **`deliveryOutcome(attempts, ok, RETRY_DELAYS)`:** the next state for a product's delivery log (SENT, FAILED with the next time, or GAVE_UP).
+
+## zod 4 (0.3)
+
+Contracts are zod 4 schemas. OpenAPI comes from zod's own `z.toJSONSchema` (OpenAPI 3.0 style `nullable`, input view), so
+`zod-to-json-schema` is no longer needed.
