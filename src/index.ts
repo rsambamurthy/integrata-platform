@@ -3,6 +3,7 @@ export { HttpError, ah, validate, body, errorHandler } from './http.js';
 export { securityHeaders, noStore, csrfGuard, healthHandler } from './security.js';
 export { createJobs, type Jobs, type Schedule, type QueuePolicy } from './jobs.js';
 export { toCsv } from './csv.js';
+export { rateLimit, failureLimit } from './rateLimit.js';
 export { convert, toPdf, officeAvailable } from './office.js';
 export { newTotp, verifyTotp } from './totp.js';
 export { colName, cellValue, sheetTemplate, readSheet, writeWorkbook, sheetFormat, parseCsv, readWorkbook, rowsAsObjects, sheetsAsCsv,
@@ -12,3 +13,4 @@ export { z } from 'zod';
 export { plainMessage, usePlainMessages } from './zodMessages.js';
 import { usePlainMessages as install } from './zodMessages.js';
 install();
+export { integrataSignIn, IntegrataSignInError, PENDING_COOKIE, type IntegrataSignIn, type IntegrataSignInOptions, type IntegrataIdentity } from './integrataSignIn.js';

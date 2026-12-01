@@ -56,3 +56,14 @@ The kit uses zod 4 and re-exports it (`z`). Products must use the same major ver
 `instanceof ZodError` and the shared messages working. When the kit loads, it installs plain-English validation messages
 (`plainMessage`): "Required", "String must contain at least 2 character(s)" and so on, the wording products already used.
 A message written in a schema always wins.
+
+## Sign in with Integrata and rate limits (0.5)
+
+- `integrataSignIn({ issuer, clientId, clientSecret, redirectUri, postLogoutRedirectUri })` — the product side of the
+  Integrata account service (`apps/account`): `start({ next, switchCompany })` gives the address to send the browser to and
+  a sealed `pending` value for a short cookie (`PENDING_COOKIE`); `finish(callbackUrl, pending)` checks state, nonce, PKCE
+  and the ID token and returns `{ sub, email, emailVerified, name, org: { id, name, role }, amr, idToken, next }`;
+  `logoutUrl({ idToken })` signs out of Integrata too. Errors are `IntegrataSignInError` (401, plain English).
+  Tested end to end by the account service's tests (`apps/account/server/tests/oidc.test.ts`).
+- `rateLimit({ windowMs, max, key })` (429 + Retry-After, code `RATE_LIMITED`) and `failureLimit()` (counts failures
+  only) — in memory, per instance; lifted from Quayly.
