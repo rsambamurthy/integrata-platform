@@ -1,0 +1,7 @@
+/* The account service's own styles: layout only, tokens from the kit. */
+.account-main { max-width: 1000px; margin: 0; display: flex; flex-direction: column; gap: 18px; }
+.field-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.field-row > .field { flex: 1; min-width: 200px; }
+.link-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.check-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; }
+.check-row input { margin-top: 3px; }

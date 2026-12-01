@@ -1,6 +1,6 @@
 {
   "name": "@integrata/server-kit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Integrata server kit: Express security, errors, validation, logs, background jobs, Excel, CSV and two-step sign-in for every Integratatech.ai product",
   "license": "UNLICENSED",
   "type": "module",
@@ -27,6 +27,7 @@
   "dependencies": {
     "exceljs": "^4.4.0",
     "helmet": "^8.3.0",
+    "openid-client": "^6.9.1",
     "otplib": "^13.5.0",
     "pg-boss": "^12.35.1",
     "pino": "^10.3.1",

@@ -11,3 +11,4 @@ export { ToastProvider, useToast } from './Toast.js';
 export { HistoryCard } from './HistoryCard.js';
 export { ExcelImportModal } from './ExcelImport.js';
 export { TwoStepCard, TwoStepSetup, RecoveryCodes, OtpInput } from './TwoStep.js';
+export { PublicPage } from './PublicPage.js';
