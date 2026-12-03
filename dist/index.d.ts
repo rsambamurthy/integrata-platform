@@ -13,3 +13,4 @@ export { plainMessage, usePlainMessages } from './zodMessages.js';
 export { integrataSignIn, IntegrataSignInError, PENDING_COOKIE, matchIntegrataUser, companyToLink, usedTwoStep, type IntegrataSignIn, type IntegrataSignInOptions, type IntegrataIdentity } from './integrataSignIn.js';
 export { integrataRoutes, type IntegrataRoutesOptions } from './integrataRoutes.js';
 export { calendarDay, addDays, type CalendarDay } from './dates.js';
+export { definePermissions, type Permissions, type PermissionGroup, type PermissionItem, type RoleDef, type PermissionSource, type Features } from './permissions.js';

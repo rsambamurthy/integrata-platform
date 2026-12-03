@@ -79,6 +79,11 @@ A message written in a schema always wins.
   server clock is UTC, so a job at 00:05 IST runs at 18:35 UTC the day before. Schedules (`createJobs`) are in
   `Asia/Kolkata` unless `tz` says otherwise.
 
+- `definePermissions({ groups, roles })` (0.6.0) — the one permission model (STANDARD.md 2.6): `area.action` codes in
+  groups, `requires` (added by `normalise`), `feature` (hidden and never granted without it: `visible`, `effective`),
+  built-in roles (`roleDefaults`, `rolesFor`), and `require(getPermissions, codes, { anyOf })` as the route guard
+  (401 without permissions, 403 `PERMISSION_DENIED`). Pure data + functions: screens get the catalogue from the API.
+
 ## CommonJS products (0.5.4)
 
 The kit is ESM. A CommonJS product (e.g. SmartAppt Gold) loads it with `require()` on Node 20.19+ / 22.12+
