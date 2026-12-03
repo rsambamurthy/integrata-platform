@@ -73,3 +73,8 @@ A message written in a schema always wins.
   `/link`, `/callback`); the product supplies its session, who may link and how. Needs cookie-parser.
 - `rateLimit({ windowMs, max, key })` (429 + Retry-After, code `RATE_LIMITED`) and `failureLimit()` (counts failures
   only) — in memory, per instance; lifted from Quayly.
+
+## CommonJS products (0.5.4)
+
+The kit is ESM. A CommonJS product (e.g. SmartAppt Gold) loads it with `require()` on Node 20.19+ / 22.12+
+(`require(esm)`); the package's `exports` carry a `default` condition for that. TypeScript: `"module": "nodenext"`.
