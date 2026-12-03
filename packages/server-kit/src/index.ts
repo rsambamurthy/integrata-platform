@@ -15,3 +15,4 @@ import { usePlainMessages as install } from './zodMessages.js';
 install();
 export { integrataSignIn, IntegrataSignInError, PENDING_COOKIE, matchIntegrataUser, companyToLink, usedTwoStep, type IntegrataSignIn, type IntegrataSignInOptions, type IntegrataIdentity } from './integrataSignIn.js';
 export { integrataRoutes, type IntegrataRoutesOptions } from './integrataRoutes.js';
+export { calendarDay, addDays, type CalendarDay } from './dates.js';
