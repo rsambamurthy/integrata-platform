@@ -1,0 +1,51 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  kits:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { kit: [server-kit, api-kit, ui] }
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: vendor, POSTGRES_PASSWORD: vendor, POSTGRES_DB: kit_test }
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U vendor" --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: packages/${{ matrix.kit }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: dist is up to date
+        run: npm run build && git diff --exit-code -- dist
+
+  account:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: vendor, POSTGRES_PASSWORD: vendor, POSTGRES_DB: integrata_account_test }
+        ports: ['5433:5432']
+        options: >-
+          --health-cmd "pg_isready -U vendor" --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: apps/account
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx integrata-audit

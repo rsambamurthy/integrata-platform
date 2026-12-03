@@ -35,3 +35,25 @@ const order = PurchaseOrderData.parse(req.body.data); // apply v.delivery once
 
 ## Release
 Build, commit `dist/`, then `git subtree split --prefix packages/api-kit` and push the commit to `api-kit-release`; pin it.
+
+## Links between products (0.2)
+
+- **Freight contracts** (buyer's VendorGate ↔ C&F agent's Quayly), in `EVENT_DATA`:
+  - `readiness_notice.submitted` / `.cancelled`
+  - `freight_enquiry.requested` / `.cancelled`
+  - `freight_quotation.sent` / `.accepted`
+  - `transport_document.issued`
+  - `freight_invoice.issued`
+- **Files inside events:** `FileData` (PDF or image, base64, up to about 4.5 MB).
+- **`inboundEvents({ findLink, apply, touched })`:** the receiving address `/api/v1/inbound/<product>/<token>`. It handles:
+  - the token, the signature over the raw body and the 5-minute window;
+  - the envelope, and the data against its contract;
+  - the `{ received, ...result }` answer.
+
+  `apply` must apply each delivery id once.
+- **`deliveryOutcome(attempts, ok, RETRY_DELAYS)`:** the next state for a product's delivery log (SENT, FAILED with the next time, or GAVE_UP).
+
+## zod 4 (0.3)
+
+Contracts are zod 4 schemas. OpenAPI comes from zod's own `z.toJSONSchema` (OpenAPI 3.0 style `nullable`, input view), so
+`zod-to-json-schema` is no longer needed.

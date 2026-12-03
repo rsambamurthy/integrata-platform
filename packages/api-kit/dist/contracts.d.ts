@@ -16,59 +16,23 @@ export declare const PurchaseOrderData: z.ZodObject<{
     total: z.ZodNullable<z.ZodObject<{
         amount: z.ZodString;
         currency: z.ZodString;
-    }, "strip", z.ZodTypeAny, {
-        amount: string;
-        currency: string;
-    }, {
-        amount: string;
-        currency: string;
-    }>>;
+    }, z.core.$strip>>;
     incoterms: z.ZodNullable<z.ZodString>;
     paymentTerms: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     buyer: z.ZodObject<{
         entity: z.ZodNullable<z.ZodObject<{
             code: z.ZodString;
             name: z.ZodString;
-        }, "strip", z.ZodTypeAny, {
-            code: string;
-            name: string;
-        }, {
-            code: string;
-            name: string;
-        }>>;
+        }, z.core.$strip>>;
         name: z.ZodNullable<z.ZodString>;
         email: z.ZodNullable<z.ZodString>;
-    }, "strip", z.ZodTypeAny, {
-        name: string | null;
-        entity: {
-            code: string;
-            name: string;
-        } | null;
-        email: string | null;
-    }, {
-        name: string | null;
-        entity: {
-            code: string;
-            name: string;
-        } | null;
-        email: string | null;
-    }>;
+    }, z.core.$strip>;
     supplier: z.ZodObject<{
         code: z.ZodString;
         name: z.ZodNullable<z.ZodString>;
         country: z.ZodNullable<z.ZodString>;
         city: z.ZodNullable<z.ZodString>;
-    }, "strip", z.ZodTypeAny, {
-        code: string;
-        name: string | null;
-        country: string | null;
-        city: string | null;
-    }, {
-        code: string;
-        name: string | null;
-        country: string | null;
-        city: string | null;
-    }>;
+    }, z.core.$strip>;
     lines: z.ZodArray<z.ZodObject<{
         lineNo: z.ZodNumber;
         itemCode: z.ZodNullable<z.ZodString>;
@@ -81,125 +45,9 @@ export declare const PurchaseOrderData: z.ZodObject<{
         shipTo: z.ZodNullable<z.ZodObject<{
             code: z.ZodString;
             name: z.ZodString;
-        }, "strip", z.ZodTypeAny, {
-            code: string;
-            name: string;
-        }, {
-            code: string;
-            name: string;
-        }>>;
-    }, "strip", z.ZodTypeAny, {
-        lineNo: number;
-        itemCode: string | null;
-        description: string;
-        quantity: number | null;
-        uom: string | null;
-        needByDate: string | null;
-        shipTo: {
-            code: string;
-            name: string;
-        } | null;
-        hsn?: string | null | undefined;
-        promisedDate?: string | null | undefined;
-    }, {
-        lineNo: number;
-        itemCode: string | null;
-        description: string;
-        quantity: number | null;
-        uom: string | null;
-        needByDate: string | null;
-        shipTo: {
-            code: string;
-            name: string;
-        } | null;
-        hsn?: string | null | undefined;
-        promisedDate?: string | null | undefined;
-    }>, "many">;
-}, "strip", z.ZodTypeAny, {
-    currency: string;
-    status: string;
-    poNumber: string;
-    erpId: string;
-    revision: number;
-    poDate: string | null;
-    total: {
-        amount: string;
-        currency: string;
-    } | null;
-    incoterms: string | null;
-    buyer: {
-        name: string | null;
-        entity: {
-            code: string;
-            name: string;
-        } | null;
-        email: string | null;
-    };
-    supplier: {
-        code: string;
-        name: string | null;
-        country: string | null;
-        city: string | null;
-    };
-    lines: {
-        lineNo: number;
-        itemCode: string | null;
-        description: string;
-        quantity: number | null;
-        uom: string | null;
-        needByDate: string | null;
-        shipTo: {
-            code: string;
-            name: string;
-        } | null;
-        hsn?: string | null | undefined;
-        promisedDate?: string | null | undefined;
-    }[];
-    acceptance?: string | undefined;
-    paymentTerms?: string | null | undefined;
-}, {
-    currency: string;
-    status: string;
-    poNumber: string;
-    erpId: string;
-    revision: number;
-    poDate: string | null;
-    total: {
-        amount: string;
-        currency: string;
-    } | null;
-    incoterms: string | null;
-    buyer: {
-        name: string | null;
-        entity: {
-            code: string;
-            name: string;
-        } | null;
-        email: string | null;
-    };
-    supplier: {
-        code: string;
-        name: string | null;
-        country: string | null;
-        city: string | null;
-    };
-    lines: {
-        lineNo: number;
-        itemCode: string | null;
-        description: string;
-        quantity: number | null;
-        uom: string | null;
-        needByDate: string | null;
-        shipTo: {
-            code: string;
-            name: string;
-        } | null;
-        hsn?: string | null | undefined;
-        promisedDate?: string | null | undefined;
-    }[];
-    acceptance?: string | undefined;
-    paymentTerms?: string | null | undefined;
-}>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
 export type PurchaseOrderData = z.infer<typeof PurchaseOrderData>;
 /** shipment.created / shipment.cancelled: the supplier's shipment notice (ASN) against a purchase order. */
 export declare const ShipmentData: z.ZodObject<{
@@ -221,129 +69,9 @@ export declare const ShipmentData: z.ZodObject<{
             description: z.ZodOptional<z.ZodString>;
             uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             quantity: z.ZodNullable<z.ZodNumber>;
-        }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-            lineNo: z.ZodNumber;
-            itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            description: z.ZodOptional<z.ZodString>;
-            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            quantity: z.ZodNullable<z.ZodNumber>;
-        }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-            lineNo: z.ZodNumber;
-            itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            description: z.ZodOptional<z.ZodString>;
-            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            quantity: z.ZodNullable<z.ZodNumber>;
-        }, z.ZodTypeAny, "passthrough">>, "many">;
-    }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-        number: z.ZodString;
-        supplierRef: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        status: z.ZodString;
-        shipDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        expectedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        carrier: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        trackingNo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        packages: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
-        cancelReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        poErpId: z.ZodString;
-        poNumber: z.ZodString;
-        lines: z.ZodArray<z.ZodObject<{
-            lineNo: z.ZodNumber;
-            itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            description: z.ZodOptional<z.ZodString>;
-            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            quantity: z.ZodNullable<z.ZodNumber>;
-        }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-            lineNo: z.ZodNumber;
-            itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            description: z.ZodOptional<z.ZodString>;
-            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            quantity: z.ZodNullable<z.ZodNumber>;
-        }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-            lineNo: z.ZodNumber;
-            itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            description: z.ZodOptional<z.ZodString>;
-            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            quantity: z.ZodNullable<z.ZodNumber>;
-        }, z.ZodTypeAny, "passthrough">>, "many">;
-    }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-        number: z.ZodString;
-        supplierRef: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        status: z.ZodString;
-        shipDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        expectedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        carrier: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        trackingNo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        packages: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
-        cancelReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        poErpId: z.ZodString;
-        poNumber: z.ZodString;
-        lines: z.ZodArray<z.ZodObject<{
-            lineNo: z.ZodNumber;
-            itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            description: z.ZodOptional<z.ZodString>;
-            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            quantity: z.ZodNullable<z.ZodNumber>;
-        }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-            lineNo: z.ZodNumber;
-            itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            description: z.ZodOptional<z.ZodString>;
-            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            quantity: z.ZodNullable<z.ZodNumber>;
-        }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-            lineNo: z.ZodNumber;
-            itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            description: z.ZodOptional<z.ZodString>;
-            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            quantity: z.ZodNullable<z.ZodNumber>;
-        }, z.ZodTypeAny, "passthrough">>, "many">;
-    }, z.ZodTypeAny, "passthrough">>;
-}, "strip", z.ZodTypeAny, {
-    shipment: {
-        number: string;
-        status: string;
-        poNumber: string;
-        lines: z.objectOutputType<{
-            lineNo: z.ZodNumber;
-            itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            description: z.ZodOptional<z.ZodString>;
-            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            quantity: z.ZodNullable<z.ZodNumber>;
-        }, z.ZodTypeAny, "passthrough">[];
-        poErpId: string;
-        supplierRef?: string | null | undefined;
-        shipDate?: string | null | undefined;
-        expectedDate?: string | null | undefined;
-        carrier?: string | null | undefined;
-        trackingNo?: string | null | undefined;
-        packages?: number | null | undefined;
-        cancelReason?: string | null | undefined;
-    } & {
-        [k: string]: unknown;
-    };
-}, {
-    shipment: {
-        number: string;
-        status: string;
-        poNumber: string;
-        lines: z.objectInputType<{
-            lineNo: z.ZodNumber;
-            itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            description: z.ZodOptional<z.ZodString>;
-            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            quantity: z.ZodNullable<z.ZodNumber>;
-        }, z.ZodTypeAny, "passthrough">[];
-        poErpId: string;
-        supplierRef?: string | null | undefined;
-        shipDate?: string | null | undefined;
-        expectedDate?: string | null | undefined;
-        carrier?: string | null | undefined;
-        trackingNo?: string | null | undefined;
-        packages?: number | null | undefined;
-        cancelReason?: string | null | undefined;
-    } & {
-        [k: string]: unknown;
-    };
-}>;
+        }, z.core.$loose>>;
+    }, z.core.$loose>;
+}, z.core.$strip>;
 export type ShipmentData = z.infer<typeof ShipmentData>;
 /** purchase_order.accepted: the supplier accepted (all or some lines). */
 export declare const PurchaseOrderAcceptedData: z.ZodObject<{
@@ -357,85 +85,260 @@ export declare const PurchaseOrderAcceptedData: z.ZodObject<{
             lineNo: z.ZodNumber;
             acceptance: z.ZodString;
             promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-            lineNo: z.ZodNumber;
-            acceptance: z.ZodString;
-            promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-            lineNo: z.ZodNumber;
-            acceptance: z.ZodString;
-            promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, z.ZodTypeAny, "passthrough">>, "many">;
-    }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-        erpId: z.ZodString;
+        }, z.core.$loose>>;
+    }, z.core.$loose>;
+}, z.core.$strip>;
+/** Freight mode, the same codes as Quayly: sea full container, sea part load, air. */
+export declare const FREIGHT_MODES: readonly ["FCL", "LCL", "AIR"];
+/** A file carried inside an event (PDF or image), at most about 4.5 MB. Receivers check the type again before storing it. */
+export declare const FileData: z.ZodObject<{
+    fileName: z.ZodString;
+    contentType: z.ZodEnum<{
+        "application/pdf": "application/pdf";
+        "image/png": "image/png";
+        "image/jpeg": "image/jpeg";
+    }>;
+    base64: z.ZodString;
+}, z.core.$strip>;
+export type FileData = z.infer<typeof FileData>;
+/** readiness_notice.submitted / readiness_notice.cancelled (VendorGate → Quayly): the supplier says the goods are ready. */
+export declare const ReadinessNoticeData: z.ZodObject<{
+    readinessNotice: z.ZodObject<{
+        number: z.ZodString;
+        status: z.ZodEnum<{
+            SUBMITTED: "SUBMITTED";
+            CANCELLED: "CANCELLED";
+        }>;
+        poErpId: z.ZodString;
         poNumber: z.ZodString;
-        revision: z.ZodNumber;
-        acceptedBy: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        auto: z.ZodOptional<z.ZodBoolean>;
+        revision: z.ZodOptional<z.ZodNumber>;
+        supplier: z.ZodObject<{
+            code: z.ZodString;
+            name: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>;
+        readyDate: z.ZodString;
+        pickup: z.ZodNullable<z.ZodObject<{
+            name: z.ZodNullable<z.ZodString>;
+            port: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            city: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            country: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>>;
+        contact: z.ZodNullable<z.ZodObject<{
+            name: z.ZodNullable<z.ZodString>;
+            email: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            phone: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>>;
+        packages: z.ZodNullable<z.ZodNumber>;
+        packageType: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        grossWeightKg: z.ZodNullable<z.ZodNumber>;
+        volumeCbm: z.ZodNullable<z.ZodNumber>;
+        dangerousGoods: z.ZodOptional<z.ZodBoolean>;
+        notes: z.ZodNullable<z.ZodString>;
         lines: z.ZodArray<z.ZodObject<{
             lineNo: z.ZodNumber;
-            acceptance: z.ZodString;
-            promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-            lineNo: z.ZodNumber;
-            acceptance: z.ZodString;
-            promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-            lineNo: z.ZodNumber;
-            acceptance: z.ZodString;
-            promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, z.ZodTypeAny, "passthrough">>, "many">;
-    }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-        erpId: z.ZodString;
-        poNumber: z.ZodString;
-        revision: z.ZodNumber;
-        acceptedBy: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        auto: z.ZodOptional<z.ZodBoolean>;
-        lines: z.ZodArray<z.ZodObject<{
-            lineNo: z.ZodNumber;
-            acceptance: z.ZodString;
-            promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-            lineNo: z.ZodNumber;
-            acceptance: z.ZodString;
-            promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-            lineNo: z.ZodNumber;
-            acceptance: z.ZodString;
-            promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, z.ZodTypeAny, "passthrough">>, "many">;
-    }, z.ZodTypeAny, "passthrough">>;
-}, "strip", z.ZodTypeAny, {
-    purchaseOrder: {
-        poNumber: string;
-        erpId: string;
-        revision: number;
-        lines: z.objectOutputType<{
-            lineNo: z.ZodNumber;
-            acceptance: z.ZodString;
-            promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, z.ZodTypeAny, "passthrough">[];
-        acceptedBy?: string | null | undefined;
-        auto?: boolean | undefined;
-    } & {
-        [k: string]: unknown;
-    };
-}, {
-    purchaseOrder: {
-        poNumber: string;
-        erpId: string;
-        revision: number;
-        lines: z.objectInputType<{
-            lineNo: z.ZodNumber;
-            acceptance: z.ZodString;
-            promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        }, z.ZodTypeAny, "passthrough">[];
-        acceptedBy?: string | null | undefined;
-        auto?: boolean | undefined;
-    } & {
-        [k: string]: unknown;
-    };
-}>;
+            quantity: z.ZodNumber;
+            uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type ReadinessNoticeData = z.infer<typeof ReadinessNoticeData>;
+/** freight_enquiry.requested / freight_enquiry.cancelled (VendorGate → the chosen forwarder's Quayly). */
+export declare const FreightEnquiryData: z.ZodObject<{
+    freightEnquiry: z.ZodObject<{
+        id: z.ZodString;
+        number: z.ZodString;
+        status: z.ZodEnum<{
+            CANCELLED: "CANCELLED";
+            REQUESTED: "REQUESTED";
+        }>;
+        purchaseOrders: z.ZodArray<z.ZodObject<{
+            poErpId: z.ZodString;
+            poNumber: z.ZodString;
+        }, z.core.$strip>>;
+        mode: z.ZodNullable<z.ZodEnum<{
+            FCL: "FCL";
+            LCL: "LCL";
+            AIR: "AIR";
+        }>>;
+        incoterms: z.ZodNullable<z.ZodString>;
+        origin: z.ZodObject<{
+            name: z.ZodNullable<z.ZodString>;
+            port: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            city: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            country: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>;
+        destination: z.ZodObject<{
+            name: z.ZodNullable<z.ZodString>;
+            port: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            city: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            country: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>;
+        readyDate: z.ZodNullable<z.ZodString>;
+        deliverBy: z.ZodNullable<z.ZodString>;
+        quoteBy: z.ZodNullable<z.ZodString>;
+        cargo: z.ZodObject<{
+            commodity: z.ZodNullable<z.ZodString>;
+            hsCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            packages: z.ZodNullable<z.ZodNumber>;
+            packageType: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            grossWeightKg: z.ZodNullable<z.ZodNumber>;
+            volumeCbm: z.ZodNullable<z.ZodNumber>;
+            containers: z.ZodArray<z.ZodObject<{
+                type: z.ZodString;
+                count: z.ZodNumber;
+            }, z.core.$strip>>;
+            dangerousGoods: z.ZodBoolean;
+        }, z.core.$strip>;
+        notes: z.ZodNullable<z.ZodString>;
+        requestedBy: z.ZodObject<{
+            name: z.ZodNullable<z.ZodString>;
+            email: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>;
+        cancelReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type FreightEnquiryData = z.infer<typeof FreightEnquiryData>;
+/**
+ * freight_quotation.sent (Quayly → the buyer's VendorGate): the agent's quotation for an enquiry. Sell prices only —
+ * never the agent's buy prices, partner agents or margins.
+ */
+export declare const FreightQuotationData: z.ZodObject<{
+    freightQuotation: z.ZodObject<{
+        enquiryId: z.ZodString;
+        number: z.ZodString;
+        currency: z.ZodString;
+        validUntil: z.ZodNullable<z.ZodString>;
+        terms: z.ZodNullable<z.ZodString>;
+        options: z.ZodArray<z.ZodObject<{
+            index: z.ZodNumber;
+            label: z.ZodString;
+            mode: z.ZodNullable<z.ZodEnum<{
+                FCL: "FCL";
+                LCL: "LCL";
+                AIR: "AIR";
+            }>>;
+            transitDays: z.ZodNullable<z.ZodNumber>;
+            sections: z.ZodArray<z.ZodObject<{
+                name: z.ZodString;
+                charges: z.ZodArray<z.ZodObject<{
+                    description: z.ZodString;
+                    basis: z.ZodNullable<z.ZodString>;
+                    quantity: z.ZodNullable<z.ZodNumber>;
+                    rate: z.ZodNullable<z.ZodObject<{
+                        amount: z.ZodString;
+                        currency: z.ZodString;
+                    }, z.core.$strip>>;
+                    amount: z.ZodObject<{
+                        amount: z.ZodString;
+                        currency: z.ZodString;
+                    }, z.core.$strip>;
+                }, z.core.$strip>>;
+                subtotal: z.ZodObject<{
+                    amount: z.ZodString;
+                    currency: z.ZodString;
+                }, z.core.$strip>;
+            }, z.core.$strip>>;
+            tax: z.ZodNullable<z.ZodObject<{
+                amount: z.ZodString;
+                currency: z.ZodString;
+            }, z.core.$strip>>;
+            total: z.ZodObject<{
+                amount: z.ZodString;
+                currency: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>>;
+        document: z.ZodNullable<z.ZodObject<{
+            fileName: z.ZodString;
+            contentType: z.ZodEnum<{
+                "application/pdf": "application/pdf";
+                "image/png": "image/png";
+                "image/jpeg": "image/jpeg";
+            }>;
+            base64: z.ZodString;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type FreightQuotationData = z.infer<typeof FreightQuotationData>;
+/** freight_quotation.accepted (VendorGate → Quayly): the buyer accepts one option; Quayly opens the job. */
+export declare const FreightQuotationAcceptedData: z.ZodObject<{
+    freightQuotation: z.ZodObject<{
+        enquiryId: z.ZodString;
+        number: z.ZodString;
+        option: z.ZodNumber;
+        acceptedBy: z.ZodObject<{
+            name: z.ZodNullable<z.ZodString>;
+            email: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>;
+        note: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type FreightQuotationAcceptedData = z.infer<typeof FreightQuotationAcceptedData>;
+/** transport_document.issued (Quayly → VendorGate): the BL or AWB the goods travel on. */
+export declare const TransportDocumentData: z.ZodObject<{
+    transportDocument: z.ZodObject<{
+        kind: z.ZodEnum<{
+            BL: "BL";
+            AWB: "AWB";
+        }>;
+        number: z.ZodString;
+        final: z.ZodBoolean;
+        carrier: z.ZodNullable<z.ZodString>;
+        vessel: z.ZodNullable<z.ZodString>;
+        voyage: z.ZodNullable<z.ZodString>;
+        flightNo: z.ZodNullable<z.ZodString>;
+        portOfLoading: z.ZodNullable<z.ZodString>;
+        portOfDischarge: z.ZodNullable<z.ZodString>;
+        etd: z.ZodNullable<z.ZodString>;
+        eta: z.ZodNullable<z.ZodString>;
+        containerNos: z.ZodArray<z.ZodString>;
+        jobRef: z.ZodString;
+        enquiryId: z.ZodNullable<z.ZodString>;
+        purchaseOrders: z.ZodArray<z.ZodObject<{
+            poErpId: z.ZodString;
+            poNumber: z.ZodString;
+        }, z.core.$strip>>;
+        document: z.ZodNullable<z.ZodObject<{
+            fileName: z.ZodString;
+            contentType: z.ZodEnum<{
+                "application/pdf": "application/pdf";
+                "image/png": "image/png";
+                "image/jpeg": "image/jpeg";
+            }>;
+            base64: z.ZodString;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type TransportDocumentData = z.infer<typeof TransportDocumentData>;
+/** freight_invoice.issued (Quayly → VendorGate): the agent's invoice for a job, with its PDF. */
+export declare const FreightInvoiceData: z.ZodObject<{
+    freightInvoice: z.ZodObject<{
+        number: z.ZodString;
+        invoiceDate: z.ZodString;
+        dueDate: z.ZodNullable<z.ZodString>;
+        total: z.ZodObject<{
+            amount: z.ZodString;
+            currency: z.ZodString;
+        }, z.core.$strip>;
+        jobRef: z.ZodString;
+        enquiryId: z.ZodNullable<z.ZodString>;
+        transportDocumentNumber: z.ZodNullable<z.ZodString>;
+        purchaseOrders: z.ZodArray<z.ZodObject<{
+            poErpId: z.ZodString;
+            poNumber: z.ZodString;
+        }, z.core.$strip>>;
+        document: z.ZodObject<{
+            fileName: z.ZodString;
+            contentType: z.ZodEnum<{
+                "application/pdf": "application/pdf";
+                "image/png": "image/png";
+                "image/jpeg": "image/jpeg";
+            }>;
+            base64: z.ZodString;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type FreightInvoiceData = z.infer<typeof FreightInvoiceData>;
+/** Every event with a shared contract: senders build to it, receivers check with it. */
 export declare const EVENT_DATA: {
     readonly 'purchase_order.issued': z.ZodObject<{
         poNumber: z.ZodString;
@@ -448,59 +351,23 @@ export declare const EVENT_DATA: {
         total: z.ZodNullable<z.ZodObject<{
             amount: z.ZodString;
             currency: z.ZodString;
-        }, "strip", z.ZodTypeAny, {
-            amount: string;
-            currency: string;
-        }, {
-            amount: string;
-            currency: string;
-        }>>;
+        }, z.core.$strip>>;
         incoterms: z.ZodNullable<z.ZodString>;
         paymentTerms: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         buyer: z.ZodObject<{
             entity: z.ZodNullable<z.ZodObject<{
                 code: z.ZodString;
                 name: z.ZodString;
-            }, "strip", z.ZodTypeAny, {
-                code: string;
-                name: string;
-            }, {
-                code: string;
-                name: string;
-            }>>;
+            }, z.core.$strip>>;
             name: z.ZodNullable<z.ZodString>;
             email: z.ZodNullable<z.ZodString>;
-        }, "strip", z.ZodTypeAny, {
-            name: string | null;
-            entity: {
-                code: string;
-                name: string;
-            } | null;
-            email: string | null;
-        }, {
-            name: string | null;
-            entity: {
-                code: string;
-                name: string;
-            } | null;
-            email: string | null;
-        }>;
+        }, z.core.$strip>;
         supplier: z.ZodObject<{
             code: z.ZodString;
             name: z.ZodNullable<z.ZodString>;
             country: z.ZodNullable<z.ZodString>;
             city: z.ZodNullable<z.ZodString>;
-        }, "strip", z.ZodTypeAny, {
-            code: string;
-            name: string | null;
-            country: string | null;
-            city: string | null;
-        }, {
-            code: string;
-            name: string | null;
-            country: string | null;
-            city: string | null;
-        }>;
+        }, z.core.$strip>;
         lines: z.ZodArray<z.ZodObject<{
             lineNo: z.ZodNumber;
             itemCode: z.ZodNullable<z.ZodString>;
@@ -513,125 +380,9 @@ export declare const EVENT_DATA: {
             shipTo: z.ZodNullable<z.ZodObject<{
                 code: z.ZodString;
                 name: z.ZodString;
-            }, "strip", z.ZodTypeAny, {
-                code: string;
-                name: string;
-            }, {
-                code: string;
-                name: string;
-            }>>;
-        }, "strip", z.ZodTypeAny, {
-            lineNo: number;
-            itemCode: string | null;
-            description: string;
-            quantity: number | null;
-            uom: string | null;
-            needByDate: string | null;
-            shipTo: {
-                code: string;
-                name: string;
-            } | null;
-            hsn?: string | null | undefined;
-            promisedDate?: string | null | undefined;
-        }, {
-            lineNo: number;
-            itemCode: string | null;
-            description: string;
-            quantity: number | null;
-            uom: string | null;
-            needByDate: string | null;
-            shipTo: {
-                code: string;
-                name: string;
-            } | null;
-            hsn?: string | null | undefined;
-            promisedDate?: string | null | undefined;
-        }>, "many">;
-    }, "strip", z.ZodTypeAny, {
-        currency: string;
-        status: string;
-        poNumber: string;
-        erpId: string;
-        revision: number;
-        poDate: string | null;
-        total: {
-            amount: string;
-            currency: string;
-        } | null;
-        incoterms: string | null;
-        buyer: {
-            name: string | null;
-            entity: {
-                code: string;
-                name: string;
-            } | null;
-            email: string | null;
-        };
-        supplier: {
-            code: string;
-            name: string | null;
-            country: string | null;
-            city: string | null;
-        };
-        lines: {
-            lineNo: number;
-            itemCode: string | null;
-            description: string;
-            quantity: number | null;
-            uom: string | null;
-            needByDate: string | null;
-            shipTo: {
-                code: string;
-                name: string;
-            } | null;
-            hsn?: string | null | undefined;
-            promisedDate?: string | null | undefined;
-        }[];
-        acceptance?: string | undefined;
-        paymentTerms?: string | null | undefined;
-    }, {
-        currency: string;
-        status: string;
-        poNumber: string;
-        erpId: string;
-        revision: number;
-        poDate: string | null;
-        total: {
-            amount: string;
-            currency: string;
-        } | null;
-        incoterms: string | null;
-        buyer: {
-            name: string | null;
-            entity: {
-                code: string;
-                name: string;
-            } | null;
-            email: string | null;
-        };
-        supplier: {
-            code: string;
-            name: string | null;
-            country: string | null;
-            city: string | null;
-        };
-        lines: {
-            lineNo: number;
-            itemCode: string | null;
-            description: string;
-            quantity: number | null;
-            uom: string | null;
-            needByDate: string | null;
-            shipTo: {
-                code: string;
-                name: string;
-            } | null;
-            hsn?: string | null | undefined;
-            promisedDate?: string | null | undefined;
-        }[];
-        acceptance?: string | undefined;
-        paymentTerms?: string | null | undefined;
-    }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
     readonly 'purchase_order.revised': z.ZodObject<{
         poNumber: z.ZodString;
         erpId: z.ZodString;
@@ -643,59 +394,23 @@ export declare const EVENT_DATA: {
         total: z.ZodNullable<z.ZodObject<{
             amount: z.ZodString;
             currency: z.ZodString;
-        }, "strip", z.ZodTypeAny, {
-            amount: string;
-            currency: string;
-        }, {
-            amount: string;
-            currency: string;
-        }>>;
+        }, z.core.$strip>>;
         incoterms: z.ZodNullable<z.ZodString>;
         paymentTerms: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         buyer: z.ZodObject<{
             entity: z.ZodNullable<z.ZodObject<{
                 code: z.ZodString;
                 name: z.ZodString;
-            }, "strip", z.ZodTypeAny, {
-                code: string;
-                name: string;
-            }, {
-                code: string;
-                name: string;
-            }>>;
+            }, z.core.$strip>>;
             name: z.ZodNullable<z.ZodString>;
             email: z.ZodNullable<z.ZodString>;
-        }, "strip", z.ZodTypeAny, {
-            name: string | null;
-            entity: {
-                code: string;
-                name: string;
-            } | null;
-            email: string | null;
-        }, {
-            name: string | null;
-            entity: {
-                code: string;
-                name: string;
-            } | null;
-            email: string | null;
-        }>;
+        }, z.core.$strip>;
         supplier: z.ZodObject<{
             code: z.ZodString;
             name: z.ZodNullable<z.ZodString>;
             country: z.ZodNullable<z.ZodString>;
             city: z.ZodNullable<z.ZodString>;
-        }, "strip", z.ZodTypeAny, {
-            code: string;
-            name: string | null;
-            country: string | null;
-            city: string | null;
-        }, {
-            code: string;
-            name: string | null;
-            country: string | null;
-            city: string | null;
-        }>;
+        }, z.core.$strip>;
         lines: z.ZodArray<z.ZodObject<{
             lineNo: z.ZodNumber;
             itemCode: z.ZodNullable<z.ZodString>;
@@ -708,125 +423,9 @@ export declare const EVENT_DATA: {
             shipTo: z.ZodNullable<z.ZodObject<{
                 code: z.ZodString;
                 name: z.ZodString;
-            }, "strip", z.ZodTypeAny, {
-                code: string;
-                name: string;
-            }, {
-                code: string;
-                name: string;
-            }>>;
-        }, "strip", z.ZodTypeAny, {
-            lineNo: number;
-            itemCode: string | null;
-            description: string;
-            quantity: number | null;
-            uom: string | null;
-            needByDate: string | null;
-            shipTo: {
-                code: string;
-                name: string;
-            } | null;
-            hsn?: string | null | undefined;
-            promisedDate?: string | null | undefined;
-        }, {
-            lineNo: number;
-            itemCode: string | null;
-            description: string;
-            quantity: number | null;
-            uom: string | null;
-            needByDate: string | null;
-            shipTo: {
-                code: string;
-                name: string;
-            } | null;
-            hsn?: string | null | undefined;
-            promisedDate?: string | null | undefined;
-        }>, "many">;
-    }, "strip", z.ZodTypeAny, {
-        currency: string;
-        status: string;
-        poNumber: string;
-        erpId: string;
-        revision: number;
-        poDate: string | null;
-        total: {
-            amount: string;
-            currency: string;
-        } | null;
-        incoterms: string | null;
-        buyer: {
-            name: string | null;
-            entity: {
-                code: string;
-                name: string;
-            } | null;
-            email: string | null;
-        };
-        supplier: {
-            code: string;
-            name: string | null;
-            country: string | null;
-            city: string | null;
-        };
-        lines: {
-            lineNo: number;
-            itemCode: string | null;
-            description: string;
-            quantity: number | null;
-            uom: string | null;
-            needByDate: string | null;
-            shipTo: {
-                code: string;
-                name: string;
-            } | null;
-            hsn?: string | null | undefined;
-            promisedDate?: string | null | undefined;
-        }[];
-        acceptance?: string | undefined;
-        paymentTerms?: string | null | undefined;
-    }, {
-        currency: string;
-        status: string;
-        poNumber: string;
-        erpId: string;
-        revision: number;
-        poDate: string | null;
-        total: {
-            amount: string;
-            currency: string;
-        } | null;
-        incoterms: string | null;
-        buyer: {
-            name: string | null;
-            entity: {
-                code: string;
-                name: string;
-            } | null;
-            email: string | null;
-        };
-        supplier: {
-            code: string;
-            name: string | null;
-            country: string | null;
-            city: string | null;
-        };
-        lines: {
-            lineNo: number;
-            itemCode: string | null;
-            description: string;
-            quantity: number | null;
-            uom: string | null;
-            needByDate: string | null;
-            shipTo: {
-                code: string;
-                name: string;
-            } | null;
-            hsn?: string | null | undefined;
-            promisedDate?: string | null | undefined;
-        }[];
-        acceptance?: string | undefined;
-        paymentTerms?: string | null | undefined;
-    }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
     readonly 'purchase_order.accepted': z.ZodObject<{
         purchaseOrder: z.ZodObject<{
             erpId: z.ZodString;
@@ -838,85 +437,9 @@ export declare const EVENT_DATA: {
                 lineNo: z.ZodNumber;
                 acceptance: z.ZodString;
                 promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                acceptance: z.ZodString;
-                promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-                lineNo: z.ZodNumber;
-                acceptance: z.ZodString;
-                promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, z.ZodTypeAny, "passthrough">>, "many">;
-        }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-            erpId: z.ZodString;
-            poNumber: z.ZodString;
-            revision: z.ZodNumber;
-            acceptedBy: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            auto: z.ZodOptional<z.ZodBoolean>;
-            lines: z.ZodArray<z.ZodObject<{
-                lineNo: z.ZodNumber;
-                acceptance: z.ZodString;
-                promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                acceptance: z.ZodString;
-                promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-                lineNo: z.ZodNumber;
-                acceptance: z.ZodString;
-                promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, z.ZodTypeAny, "passthrough">>, "many">;
-        }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-            erpId: z.ZodString;
-            poNumber: z.ZodString;
-            revision: z.ZodNumber;
-            acceptedBy: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            auto: z.ZodOptional<z.ZodBoolean>;
-            lines: z.ZodArray<z.ZodObject<{
-                lineNo: z.ZodNumber;
-                acceptance: z.ZodString;
-                promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                acceptance: z.ZodString;
-                promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-                lineNo: z.ZodNumber;
-                acceptance: z.ZodString;
-                promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, z.ZodTypeAny, "passthrough">>, "many">;
-        }, z.ZodTypeAny, "passthrough">>;
-    }, "strip", z.ZodTypeAny, {
-        purchaseOrder: {
-            poNumber: string;
-            erpId: string;
-            revision: number;
-            lines: z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                acceptance: z.ZodString;
-                promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, z.ZodTypeAny, "passthrough">[];
-            acceptedBy?: string | null | undefined;
-            auto?: boolean | undefined;
-        } & {
-            [k: string]: unknown;
-        };
-    }, {
-        purchaseOrder: {
-            poNumber: string;
-            erpId: string;
-            revision: number;
-            lines: z.objectInputType<{
-                lineNo: z.ZodNumber;
-                acceptance: z.ZodString;
-                promisedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            }, z.ZodTypeAny, "passthrough">[];
-            acceptedBy?: string | null | undefined;
-            auto?: boolean | undefined;
-        } & {
-            [k: string]: unknown;
-        };
-    }>;
+            }, z.core.$loose>>;
+        }, z.core.$loose>;
+    }, z.core.$strip>;
     readonly 'shipment.created': z.ZodObject<{
         shipment: z.ZodObject<{
             number: z.ZodString;
@@ -936,129 +459,9 @@ export declare const EVENT_DATA: {
                 description: z.ZodOptional<z.ZodString>;
                 uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                 quantity: z.ZodNullable<z.ZodNumber>;
-            }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">>, "many">;
-        }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-            number: z.ZodString;
-            supplierRef: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            status: z.ZodString;
-            shipDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            expectedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            carrier: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            trackingNo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            packages: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
-            cancelReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            poErpId: z.ZodString;
-            poNumber: z.ZodString;
-            lines: z.ZodArray<z.ZodObject<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">>, "many">;
-        }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-            number: z.ZodString;
-            supplierRef: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            status: z.ZodString;
-            shipDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            expectedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            carrier: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            trackingNo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            packages: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
-            cancelReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            poErpId: z.ZodString;
-            poNumber: z.ZodString;
-            lines: z.ZodArray<z.ZodObject<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">>, "many">;
-        }, z.ZodTypeAny, "passthrough">>;
-    }, "strip", z.ZodTypeAny, {
-        shipment: {
-            number: string;
-            status: string;
-            poNumber: string;
-            lines: z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">[];
-            poErpId: string;
-            supplierRef?: string | null | undefined;
-            shipDate?: string | null | undefined;
-            expectedDate?: string | null | undefined;
-            carrier?: string | null | undefined;
-            trackingNo?: string | null | undefined;
-            packages?: number | null | undefined;
-            cancelReason?: string | null | undefined;
-        } & {
-            [k: string]: unknown;
-        };
-    }, {
-        shipment: {
-            number: string;
-            status: string;
-            poNumber: string;
-            lines: z.objectInputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">[];
-            poErpId: string;
-            supplierRef?: string | null | undefined;
-            shipDate?: string | null | undefined;
-            expectedDate?: string | null | undefined;
-            carrier?: string | null | undefined;
-            trackingNo?: string | null | undefined;
-            packages?: number | null | undefined;
-            cancelReason?: string | null | undefined;
-        } & {
-            [k: string]: unknown;
-        };
-    }>;
+            }, z.core.$loose>>;
+        }, z.core.$loose>;
+    }, z.core.$strip>;
     readonly 'shipment.cancelled': z.ZodObject<{
         shipment: z.ZodObject<{
             number: z.ZodString;
@@ -1078,127 +481,323 @@ export declare const EVENT_DATA: {
                 description: z.ZodOptional<z.ZodString>;
                 uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                 quantity: z.ZodNullable<z.ZodNumber>;
-            }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">>, "many">;
-        }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
+            }, z.core.$loose>>;
+        }, z.core.$loose>;
+    }, z.core.$strip>;
+    readonly 'readiness_notice.submitted': z.ZodObject<{
+        readinessNotice: z.ZodObject<{
             number: z.ZodString;
-            supplierRef: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            status: z.ZodString;
-            shipDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            expectedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            carrier: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            trackingNo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            packages: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
-            cancelReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            status: z.ZodEnum<{
+                SUBMITTED: "SUBMITTED";
+                CANCELLED: "CANCELLED";
+            }>;
             poErpId: z.ZodString;
             poNumber: z.ZodString;
+            revision: z.ZodOptional<z.ZodNumber>;
+            supplier: z.ZodObject<{
+                code: z.ZodString;
+                name: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>;
+            readyDate: z.ZodString;
+            pickup: z.ZodNullable<z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                port: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                city: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                country: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>>;
+            contact: z.ZodNullable<z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                email: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                phone: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>>;
+            packages: z.ZodNullable<z.ZodNumber>;
+            packageType: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            grossWeightKg: z.ZodNullable<z.ZodNumber>;
+            volumeCbm: z.ZodNullable<z.ZodNumber>;
+            dangerousGoods: z.ZodOptional<z.ZodBoolean>;
+            notes: z.ZodNullable<z.ZodString>;
             lines: z.ZodArray<z.ZodObject<{
                 lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
+                quantity: z.ZodNumber;
                 uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">>, "many">;
-        }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    readonly 'readiness_notice.cancelled': z.ZodObject<{
+        readinessNotice: z.ZodObject<{
             number: z.ZodString;
-            supplierRef: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            status: z.ZodString;
-            shipDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            expectedDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            carrier: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            trackingNo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            packages: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
-            cancelReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            status: z.ZodEnum<{
+                SUBMITTED: "SUBMITTED";
+                CANCELLED: "CANCELLED";
+            }>;
             poErpId: z.ZodString;
             poNumber: z.ZodString;
+            revision: z.ZodOptional<z.ZodNumber>;
+            supplier: z.ZodObject<{
+                code: z.ZodString;
+                name: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>;
+            readyDate: z.ZodString;
+            pickup: z.ZodNullable<z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                port: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                city: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                country: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>>;
+            contact: z.ZodNullable<z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                email: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                phone: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>>;
+            packages: z.ZodNullable<z.ZodNumber>;
+            packageType: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            grossWeightKg: z.ZodNullable<z.ZodNumber>;
+            volumeCbm: z.ZodNullable<z.ZodNumber>;
+            dangerousGoods: z.ZodOptional<z.ZodBoolean>;
+            notes: z.ZodNullable<z.ZodString>;
             lines: z.ZodArray<z.ZodObject<{
                 lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
+                quantity: z.ZodNumber;
                 uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, "passthrough", z.ZodTypeAny, z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">, z.objectInputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">>, "many">;
-        }, z.ZodTypeAny, "passthrough">>;
-    }, "strip", z.ZodTypeAny, {
-        shipment: {
-            number: string;
-            status: string;
-            poNumber: string;
-            lines: z.objectOutputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">[];
-            poErpId: string;
-            supplierRef?: string | null | undefined;
-            shipDate?: string | null | undefined;
-            expectedDate?: string | null | undefined;
-            carrier?: string | null | undefined;
-            trackingNo?: string | null | undefined;
-            packages?: number | null | undefined;
-            cancelReason?: string | null | undefined;
-        } & {
-            [k: string]: unknown;
-        };
-    }, {
-        shipment: {
-            number: string;
-            status: string;
-            poNumber: string;
-            lines: z.objectInputType<{
-                lineNo: z.ZodNumber;
-                itemCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                description: z.ZodOptional<z.ZodString>;
-                uom: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                quantity: z.ZodNullable<z.ZodNumber>;
-            }, z.ZodTypeAny, "passthrough">[];
-            poErpId: string;
-            supplierRef?: string | null | undefined;
-            shipDate?: string | null | undefined;
-            expectedDate?: string | null | undefined;
-            carrier?: string | null | undefined;
-            trackingNo?: string | null | undefined;
-            packages?: number | null | undefined;
-            cancelReason?: string | null | undefined;
-        } & {
-            [k: string]: unknown;
-        };
-    }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    readonly 'freight_enquiry.requested': z.ZodObject<{
+        freightEnquiry: z.ZodObject<{
+            id: z.ZodString;
+            number: z.ZodString;
+            status: z.ZodEnum<{
+                CANCELLED: "CANCELLED";
+                REQUESTED: "REQUESTED";
+            }>;
+            purchaseOrders: z.ZodArray<z.ZodObject<{
+                poErpId: z.ZodString;
+                poNumber: z.ZodString;
+            }, z.core.$strip>>;
+            mode: z.ZodNullable<z.ZodEnum<{
+                FCL: "FCL";
+                LCL: "LCL";
+                AIR: "AIR";
+            }>>;
+            incoterms: z.ZodNullable<z.ZodString>;
+            origin: z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                port: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                city: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                country: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>;
+            destination: z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                port: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                city: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                country: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>;
+            readyDate: z.ZodNullable<z.ZodString>;
+            deliverBy: z.ZodNullable<z.ZodString>;
+            quoteBy: z.ZodNullable<z.ZodString>;
+            cargo: z.ZodObject<{
+                commodity: z.ZodNullable<z.ZodString>;
+                hsCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                packages: z.ZodNullable<z.ZodNumber>;
+                packageType: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                grossWeightKg: z.ZodNullable<z.ZodNumber>;
+                volumeCbm: z.ZodNullable<z.ZodNumber>;
+                containers: z.ZodArray<z.ZodObject<{
+                    type: z.ZodString;
+                    count: z.ZodNumber;
+                }, z.core.$strip>>;
+                dangerousGoods: z.ZodBoolean;
+            }, z.core.$strip>;
+            notes: z.ZodNullable<z.ZodString>;
+            requestedBy: z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                email: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>;
+            cancelReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    readonly 'freight_enquiry.cancelled': z.ZodObject<{
+        freightEnquiry: z.ZodObject<{
+            id: z.ZodString;
+            number: z.ZodString;
+            status: z.ZodEnum<{
+                CANCELLED: "CANCELLED";
+                REQUESTED: "REQUESTED";
+            }>;
+            purchaseOrders: z.ZodArray<z.ZodObject<{
+                poErpId: z.ZodString;
+                poNumber: z.ZodString;
+            }, z.core.$strip>>;
+            mode: z.ZodNullable<z.ZodEnum<{
+                FCL: "FCL";
+                LCL: "LCL";
+                AIR: "AIR";
+            }>>;
+            incoterms: z.ZodNullable<z.ZodString>;
+            origin: z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                port: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                city: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                country: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>;
+            destination: z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                port: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                city: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                country: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>;
+            readyDate: z.ZodNullable<z.ZodString>;
+            deliverBy: z.ZodNullable<z.ZodString>;
+            quoteBy: z.ZodNullable<z.ZodString>;
+            cargo: z.ZodObject<{
+                commodity: z.ZodNullable<z.ZodString>;
+                hsCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                packages: z.ZodNullable<z.ZodNumber>;
+                packageType: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                grossWeightKg: z.ZodNullable<z.ZodNumber>;
+                volumeCbm: z.ZodNullable<z.ZodNumber>;
+                containers: z.ZodArray<z.ZodObject<{
+                    type: z.ZodString;
+                    count: z.ZodNumber;
+                }, z.core.$strip>>;
+                dangerousGoods: z.ZodBoolean;
+            }, z.core.$strip>;
+            notes: z.ZodNullable<z.ZodString>;
+            requestedBy: z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                email: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>;
+            cancelReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    readonly 'freight_quotation.sent': z.ZodObject<{
+        freightQuotation: z.ZodObject<{
+            enquiryId: z.ZodString;
+            number: z.ZodString;
+            currency: z.ZodString;
+            validUntil: z.ZodNullable<z.ZodString>;
+            terms: z.ZodNullable<z.ZodString>;
+            options: z.ZodArray<z.ZodObject<{
+                index: z.ZodNumber;
+                label: z.ZodString;
+                mode: z.ZodNullable<z.ZodEnum<{
+                    FCL: "FCL";
+                    LCL: "LCL";
+                    AIR: "AIR";
+                }>>;
+                transitDays: z.ZodNullable<z.ZodNumber>;
+                sections: z.ZodArray<z.ZodObject<{
+                    name: z.ZodString;
+                    charges: z.ZodArray<z.ZodObject<{
+                        description: z.ZodString;
+                        basis: z.ZodNullable<z.ZodString>;
+                        quantity: z.ZodNullable<z.ZodNumber>;
+                        rate: z.ZodNullable<z.ZodObject<{
+                            amount: z.ZodString;
+                            currency: z.ZodString;
+                        }, z.core.$strip>>;
+                        amount: z.ZodObject<{
+                            amount: z.ZodString;
+                            currency: z.ZodString;
+                        }, z.core.$strip>;
+                    }, z.core.$strip>>;
+                    subtotal: z.ZodObject<{
+                        amount: z.ZodString;
+                        currency: z.ZodString;
+                    }, z.core.$strip>;
+                }, z.core.$strip>>;
+                tax: z.ZodNullable<z.ZodObject<{
+                    amount: z.ZodString;
+                    currency: z.ZodString;
+                }, z.core.$strip>>;
+                total: z.ZodObject<{
+                    amount: z.ZodString;
+                    currency: z.ZodString;
+                }, z.core.$strip>;
+            }, z.core.$strip>>;
+            document: z.ZodNullable<z.ZodObject<{
+                fileName: z.ZodString;
+                contentType: z.ZodEnum<{
+                    "application/pdf": "application/pdf";
+                    "image/png": "image/png";
+                    "image/jpeg": "image/jpeg";
+                }>;
+                base64: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    readonly 'freight_quotation.accepted': z.ZodObject<{
+        freightQuotation: z.ZodObject<{
+            enquiryId: z.ZodString;
+            number: z.ZodString;
+            option: z.ZodNumber;
+            acceptedBy: z.ZodObject<{
+                name: z.ZodNullable<z.ZodString>;
+                email: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>;
+            note: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    readonly 'transport_document.issued': z.ZodObject<{
+        transportDocument: z.ZodObject<{
+            kind: z.ZodEnum<{
+                BL: "BL";
+                AWB: "AWB";
+            }>;
+            number: z.ZodString;
+            final: z.ZodBoolean;
+            carrier: z.ZodNullable<z.ZodString>;
+            vessel: z.ZodNullable<z.ZodString>;
+            voyage: z.ZodNullable<z.ZodString>;
+            flightNo: z.ZodNullable<z.ZodString>;
+            portOfLoading: z.ZodNullable<z.ZodString>;
+            portOfDischarge: z.ZodNullable<z.ZodString>;
+            etd: z.ZodNullable<z.ZodString>;
+            eta: z.ZodNullable<z.ZodString>;
+            containerNos: z.ZodArray<z.ZodString>;
+            jobRef: z.ZodString;
+            enquiryId: z.ZodNullable<z.ZodString>;
+            purchaseOrders: z.ZodArray<z.ZodObject<{
+                poErpId: z.ZodString;
+                poNumber: z.ZodString;
+            }, z.core.$strip>>;
+            document: z.ZodNullable<z.ZodObject<{
+                fileName: z.ZodString;
+                contentType: z.ZodEnum<{
+                    "application/pdf": "application/pdf";
+                    "image/png": "image/png";
+                    "image/jpeg": "image/jpeg";
+                }>;
+                base64: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    readonly 'freight_invoice.issued': z.ZodObject<{
+        freightInvoice: z.ZodObject<{
+            number: z.ZodString;
+            invoiceDate: z.ZodString;
+            dueDate: z.ZodNullable<z.ZodString>;
+            total: z.ZodObject<{
+                amount: z.ZodString;
+                currency: z.ZodString;
+            }, z.core.$strip>;
+            jobRef: z.ZodString;
+            enquiryId: z.ZodNullable<z.ZodString>;
+            transportDocumentNumber: z.ZodNullable<z.ZodString>;
+            purchaseOrders: z.ZodArray<z.ZodObject<{
+                poErpId: z.ZodString;
+                poNumber: z.ZodString;
+            }, z.core.$strip>>;
+            document: z.ZodObject<{
+                fileName: z.ZodString;
+                contentType: z.ZodEnum<{
+                    "application/pdf": "application/pdf";
+                    "image/png": "image/png";
+                    "image/jpeg": "image/jpeg";
+                }>;
+                base64: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
 };
+export type ContractEvent = keyof typeof EVENT_DATA;

@@ -1,5 +1,10 @@
-import { zodToJsonSchema } from 'zod-to-json-schema';
-const schemaOf = (z) => { const { $schema: _s, ...rest } = zodToJsonSchema(z, { target: 'openApi3', $refStrategy: 'none' }); return rest; };
+/**
+ * OpenAPI 3.1 for a product's public API, generated from the same zod schemas the routes check (§4.2).
+ * Publish it at /api/v1/openapi.json; a CI test compares it with the last released file to catch breaking changes.
+ */
+import { z } from 'zod';
+/** What a caller sends (input): defaults are optional, coerced values take their input type. OpenAPI 3.0 style (`nullable`). */
+const schemaOf = (s) => { const { $schema: _s, ...rest } = z.toJSONSchema(s, { target: 'openapi-3.0', io: 'input', unrepresentable: 'any', reused: 'inline' }); return rest; };
 const ERROR = { type: 'object', required: ['error'], properties: { error: { type: 'string', description: 'A plain sentence' }, code: { type: 'string', description: 'MACHINE_CODE' }, details: { type: 'array', maxItems: 20, items: {} } } };
 export function openApi(o) {
     const paths = {};

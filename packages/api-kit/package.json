@@ -1,6 +1,6 @@
 {
   "name": "@integrata/api-kit",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Integrata API kit: workspace API keys, signed webhooks (X-Integrata-*), the event envelope, Idempotency-Key and OpenAPI from zod for every Integratatech.ai product",
   "license": "UNLICENSED",
   "type": "module",
@@ -24,11 +24,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "zod-to-json-schema": "^3.25.2"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
-    "express": "^4.21.0",
-    "zod": "^3.23.8"
+    "express": "^4.21.0"
   },
   "devDependencies": {
     "@types/express": "^4.17.25",
@@ -38,6 +37,6 @@
     "supertest": "^7.3.2",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   }
 }

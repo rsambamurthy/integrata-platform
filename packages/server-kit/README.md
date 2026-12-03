@@ -43,3 +43,38 @@ Build (`npm run build`), commit `dist/`, then from the repo root:
 commit in the products.
 
 Tests: `npm test` (needs Postgres for the jobs and migration tests: `KIT_TEST_DATABASE_URL`).
+
+## `integrata-audit` (CI)
+
+`npx integrata-audit` runs `npm audit` on production dependencies and fails on high or critical advisories, except those
+listed in `audit-allow.json` at the repo root, each with `id`, `package`, `reason` and `until` (YYYY-MM-DD). An exception
+past its date fails the run, so it is looked at again.
+
+## zod 4 (0.4)
+
+The kit uses zod 4 and re-exports it (`z`). Products must use the same major version so there is one copy, which keeps
+`instanceof ZodError` and the shared messages working. When the kit loads, it installs plain-English validation messages
+(`plainMessage`): "Required", "String must contain at least 2 character(s)" and so on, the wording products already used.
+A message written in a schema always wins.
+
+## Sign in with Integrata and rate limits (0.5)
+
+- `integrataSignIn({ issuer, clientId, clientSecret, redirectUri, postLogoutRedirectUri })` — the product side of the
+  Integrata account service (`apps/account`): `start({ next, switchCompany })` gives the address to send the browser to and
+  a sealed `pending` value for a short cookie (`PENDING_COOKIE`); `finish(callbackUrl, pending)` checks state, nonce, PKCE
+  and the ID token and returns `{ sub, email, emailVerified, name, org: { id, name, role }, amr, idToken, next }`;
+  `logoutUrl({ idToken })` signs out of Integrata too. Errors are `IntegrataSignInError` (401, plain English).
+  Tested end to end by the account service's tests (`apps/account/server/tests/oidc.test.ts`).
+- `matchIntegrataUser(who, hooks)` (0.5.1) — the same rules in every product for who may sign in: workspace by company,
+  user by account, else once by confirmed email (never taking over another account's user), nobody created, disabled
+  refused, two-step required when the workspace requires it (`usedTwoStep`). `companyToLink(who)` — only owners and
+  administrators of the Integrata company link a workspace.
+- `integrataRoutes(options)` (0.5.2) — the routes every product mounts at `/api/auth/integrata` (`/info`, `/start`,
+  `/link`, `/callback`); the product supplies its session, who may link and how. Needs cookie-parser.
+- `rateLimit({ windowMs, max, key })` (429 + Retry-After, code `RATE_LIMITED`) and `failureLimit()` (counts failures
+  only) — in memory, per instance; lifted from Quayly.
+
+## CommonJS products (0.5.4)
+
+The kit is ESM. A CommonJS product (e.g. SmartAppt Gold) loads it with `require()` on Node 20.19+ / 22.12+
+(`require(esm)`); the package's `exports` carry a `default` condition for that. TypeScript: `"module": "nodenext"`.

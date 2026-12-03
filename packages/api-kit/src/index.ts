@@ -6,4 +6,6 @@ export { idempotency, memoryStore, type IdempotencyStore, type IdempotencyRecord
 export { openApi, breakingChanges, type ApiRoute } from './openapi.js';
 export { money, Money, ListQuery, pageOf, listAnswer } from './values.js';
 export { checkTarget, isPrivateIp, TARGET_MESSAGES, type TargetRules } from './target.js';
-export { PurchaseOrderData, ShipmentData, PurchaseOrderAcceptedData, EVENT_DATA } from './contracts.js';
+export { PurchaseOrderData, ShipmentData, PurchaseOrderAcceptedData, ReadinessNoticeData, FreightEnquiryData, FreightQuotationData,
+  FreightQuotationAcceptedData, TransportDocumentData, FreightInvoiceData, FileData, FREIGHT_MODES, EVENT_DATA, type ContractEvent } from './contracts.js';
+export { inboundEvents, deliveryOutcome, Envelope, type InboundLink, type InboundOptions } from './inbound.js';

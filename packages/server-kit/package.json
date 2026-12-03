@@ -1,6 +1,6 @@
 {
   "name": "@integrata/server-kit",
-  "version": "0.3.0",
+  "version": "0.5.4",
   "description": "Integrata server kit: Express security, errors, validation, logs, background jobs, Excel, CSV and two-step sign-in for every Integratatech.ai product",
   "license": "UNLICENSED",
   "type": "module",
@@ -9,11 +9,13 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "bin"
   ],
   "engines": {
     "node": ">=20"
@@ -26,11 +28,12 @@
   "dependencies": {
     "exceljs": "^4.4.0",
     "helmet": "^8.3.0",
+    "openid-client": "^6.9.1",
     "otplib": "^13.5.0",
     "pg-boss": "^12.35.1",
     "pino": "^10.3.1",
     "qrcode": "^1.5.4",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "express": "^4.21.0"
@@ -46,5 +49,8 @@
     "supertest": "^7.3.0",
     "typescript": "^5.6.3",
     "vitest": "^3.2.4"
+  },
+  "bin": {
+    "integrata-audit": "./bin/integrata-audit.mjs"
   }
 }

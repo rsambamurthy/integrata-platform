@@ -196,6 +196,12 @@ First links to build (from the end-to-end journey):
 ### 5.1 Every product
 - Staff sign-in: revocable server-side sessions (random token, SHA-256 in the database). **MFA for staff**
   (TOTP), SSO (SAML / OIDC) and SCIM available on business plans.
+- **Sign in with Integrata** in every cloud product: one Integrata account (the account service, `apps/account`) for
+  every product. Products use the server kit's `integrataSignIn` / `integrataRoutes` / `matchIntegrataUser` — never their
+  own OpenID Connect code. The workspace is linked to the Integrata company by its administrator; people are matched by
+  account (`sub`), else once by confirmed email, and are never created by sign-in; passwords can be kept for everyone,
+  administrators only, or switched off; a workspace that requires two-step accepts only sign-ins done with two-step
+  (`amr`). Off on-prem (no required outbound calls).
 - CSRF guard on the internal API; `helmet` headers; `/api` answers `Cache-Control: no-store`.
 - Rate limits on sign-in, codes and public endpoints.
 - Every CSV goes through the kit's `toCsv` (neutralises formulas); Excel exports write text cells only.
