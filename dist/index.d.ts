@@ -12,3 +12,4 @@ export { HistoryCard, type HistoryRow } from './HistoryCard.js';
 export { ExcelImportModal, type ImportResult } from './ExcelImport.js';
 export { TwoStepCard, TwoStepSetup, RecoveryCodes, OtpInput, type TwoStepApi } from './TwoStep.js';
 export { PublicPage } from './PublicPage.js';
+export { PermissionPicker, RoleCard, RolePicker, togglePermission, type PermissionOption, type PermissionGroupOption, type RoleSummary } from './Roles.js';
