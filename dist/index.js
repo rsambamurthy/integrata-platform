@@ -15,3 +15,4 @@ install();
 export { integrataSignIn, IntegrataSignInError, PENDING_COOKIE, matchIntegrataUser, companyToLink, usedTwoStep } from './integrataSignIn.js';
 export { integrataRoutes } from './integrataRoutes.js';
 export { calendarDay, addDays } from './dates.js';
+export { definePermissions } from './permissions.js';
