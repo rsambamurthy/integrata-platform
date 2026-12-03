@@ -74,6 +74,11 @@ A message written in a schema always wins.
 - `rateLimit({ windowMs, max, key })` (429 + Retry-After, code `RATE_LIMITED`) and `failureLimit()` (counts failures
   only) — in memory, per instance; lifted from Quayly.
 
+- `calendarDay(timeZone, at?)` (0.5.5) — the calendar day in a time zone (`year`, `month`, `day`, `iso`, `lastOfMonth`,
+  and `date` = UTC midnight, the value a SQL DATE column holds); `addDays(date, n)`. Use it in scheduled jobs: the
+  server clock is UTC, so a job at 00:05 IST runs at 18:35 UTC the day before. Schedules (`createJobs`) are in
+  `Asia/Kolkata` unless `tz` says otherwise.
+
 ## CommonJS products (0.5.4)
 
 The kit is ESM. A CommonJS product (e.g. SmartAppt Gold) loads it with `require()` on Node 20.19+ / 22.12+
