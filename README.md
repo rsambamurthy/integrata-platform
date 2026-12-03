@@ -31,6 +31,12 @@ configureUi({ t: myTranslate }); // optional
 
 Product CSS uses the `--ig-*` tokens and never redefines `.btn`, `.alert`, `.modal`, `.tabs`, `.badge` or `.af-*`.
 
+## Signed-out pages (0.4)
+
+`PublicPage` (brand, title, sub line, one centred card, foot links) for sign-in, sign-up, password reset and invitations,
+and `.choice-list` for picking one of a few options (e.g. the company). Used by the Integrata account service; products'
+own sign-in pages move to it.
+
 ## Release
 
 Source is in `src/` and `styles/`; `dist/` is built with `npm run build` and committed. A release is the folder
