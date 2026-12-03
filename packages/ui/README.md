@@ -57,3 +57,10 @@ same screen (Integrata Standard: a need a second product has goes into a kit fir
 
 ## Next
 An i18n core (one `t()` with plural rules and right-to-left) once a second product has screens in another language.
+
+## Roles (0.5.0)
+
+`RoleCard`, `PermissionPicker` (grouped, ticking adds what a permission `requires`), `RolePicker` (several roles per
+person) and `togglePermission` — the Roles screen every product shares. The catalogue comes from the product's API
+(server kit `definePermissions`). Styles: `@integrata/ui/roles.css` (namespaced `ig-…`, works without the rest of the
+kit's stylesheet, so products not yet on it can use these screens).

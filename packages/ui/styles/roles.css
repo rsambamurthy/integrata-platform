@@ -1,0 +1,21 @@
+/* @integrata/ui — Roles screen pieces (Roles.tsx). Namespaced and with token fallbacks, so a product that is not yet on
+   the kit's stylesheet can load this file alone. */
+.ig-role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.ig-role-card { background: var(--ig-card, #fff); border: 1px solid var(--ig-line, #e2e8f0); border-radius: var(--ig-radius, 10px); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.ig-role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ig-role-head h3 { margin: 0; font-size: 15px; }
+.ig-role-card p { margin: 0; }
+.ig-role-note { font-size: 12.5px; }
+.ig-role-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+.ig-muted { color: var(--ig-muted, #64748b); font-size: 12.5px; font-weight: 400; }
+.ig-block { display: block; }
+.ig-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ig-chip { font-size: 11.5px; padding: 2px 8px; border-radius: 99px; background: var(--ig-brand-50, #eef0f8); color: var(--ig-brand, #1f2758); border: 1px solid var(--ig-brand-100, #d6d9ea); }
+.ig-perms { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.ig-perm-group { border: 1px solid var(--ig-line, #e2e8f0); border-radius: 8px; padding: 8px 12px 10px; margin: 0; }
+.ig-perm-group legend { font-weight: 600; padding: 0 4px; }
+.ig-check { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
+.ig-check input { margin-top: 3px; }
+.ig-check-label { display: block; }
+.ig-code { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--ig-muted, #64748b); }
+.ig-role-picker { display: flex; flex-direction: column; gap: 2px; }
