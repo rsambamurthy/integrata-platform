@@ -16,3 +16,4 @@ export { integrataSignIn, IntegrataSignInError, PENDING_COOKIE, matchIntegrataUs
 export { integrataRoutes } from './integrataRoutes.js';
 export { calendarDay, addDays } from './dates.js';
 export { definePermissions } from './permissions.js';
+export { newTenantAlert, platformAlertRecipients } from './platformAlerts.js';

@@ -84,6 +84,10 @@ A message written in a schema always wins.
   built-in roles (`roleDefaults`, `rolesFor`), and `require(getPermissions, codes, { anyOf })` as the route guard
   (401 without permissions, 403 `PERMISSION_DENIED`). Pure data + functions: screens get the catalogue from the API.
 
+- `newTenantAlert(...)` / `platformAlertRecipients()` (0.7.0) — the email to the platform owner when a tenant signs up
+  (subject, plain text in IST, console link); recipients from `PLATFORM_ALERT_EMAILS`. Products send it with their own
+  mailer and never let it fail a sign-up.
+
 ## CommonJS products (0.5.4)
 
 The kit is ESM. A CommonJS product (e.g. SmartAppt Gold) loads it with `require()` on Node 20.19+ / 22.12+
