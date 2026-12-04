@@ -10,6 +10,14 @@
  * Request and answer bodies are described by Ledger's OpenAPI (`/api/v1/openapi.json`); they are passed through
  * here, not re-typed, so Ledger stays their one definition.
  */
+export interface ExternalResult {
+    result: 'CREATED' | 'UNCHANGED' | 'POSTED' | 'UPDATED' | 'REPLACED' | 'CANCELLED' | 'ABSENT';
+    voucher: {
+        id: string;
+        number: string | null;
+        status: string;
+    } | null;
+}
 export declare class LedgerError extends Error {
     status: number;
     code?: string | undefined;
@@ -161,6 +169,14 @@ export declare function ledgerClient(c: LedgerConnection & {
         }) => Promise<{
             items: Json[];
         }>;
+        /**
+         * Keep the voucher for one of the product's own records in step with it: send the whole entry as it now stands
+         * (lines by account code and partner reference, the product's number and status); Ledger creates, posts,
+         * cancels or replaces. A 422 `NOT_IN_LEDGER` lists the accounts / partners to send first.
+         */
+        syncExternal: (ref: string, body: Json) => Promise<ExternalResult>;
+        /** The product deleted the record: cancel its voucher (`ABSENT` when there is none). */
+        cancelExternal: (ref: string, reason: string) => Promise<ExternalResult>;
     };
     reports: {
         trialBalance: (asOf: string) => Promise<Json>;
