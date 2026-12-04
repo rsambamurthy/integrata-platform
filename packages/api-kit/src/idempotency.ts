@@ -59,3 +59,41 @@ export function memoryStore(): IdempotencyStore {
     async release(s, key) { m.delete(k(s, key)); },
   };
 }
+
+/** Anything with pg's `query(text, params)`: a pg Pool, a client, or a wrapper. */
+export type SqlQuery = (text: string, params: unknown[]) => Promise<{ rows: Record<string, unknown>[]; rowCount?: number | null }>;
+
+/** The table `sqlStore` uses; run once in a migration (the scope is the workspace / company id). */
+export const IDEMPOTENCY_TABLE_SQL = `CREATE TABLE IF NOT EXISTS api_idempotency (
+  scope text NOT NULL,
+  key text NOT NULL,
+  request_hash text NOT NULL,
+  status integer,
+  body jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (scope, key)
+)`;
+
+/**
+ * The Idempotency-Key store in PostgreSQL (table `api_idempotency`, see IDEMPOTENCY_TABLE_SQL), for any product that
+ * has a pg pool. `sweep()` drops answers older than 25 hours; run it from a daily job.
+ */
+export function sqlStore(query: SqlQuery, table = 'api_idempotency'): IdempotencyStore & { sweep(): Promise<void> } {
+  if (!/^[a-z_][a-z0-9_]*$/.test(table)) throw new Error('sqlStore: table must be a plain lower-case name');
+  return {
+    async get(scope, key) {
+      const { rows } = await query(`SELECT request_hash, status, body, created_at FROM ${table} WHERE scope = $1 AND key = $2`, [scope, key]);
+      const r = rows[0];
+      return r ? { requestHash: String(r.request_hash), status: (r.status as number | null) ?? null, body: r.body ?? null, createdAt: new Date(r.created_at as string) } : null;
+    },
+    async begin(scope, key, requestHash) {
+      const { rowCount } = await query(`INSERT INTO ${table} (scope, key, request_hash) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING`, [scope, key, requestHash]);
+      return (rowCount ?? 0) > 0;
+    },
+    async finish(scope, key, status, body) {
+      await query(`UPDATE ${table} SET status = $3, body = $4 WHERE scope = $1 AND key = $2`, [scope, key, status, JSON.stringify(body ?? null)]);
+    },
+    async release(scope, key) { await query(`DELETE FROM ${table} WHERE scope = $1 AND key = $2`, [scope, key]); },
+    async sweep() { await query(`DELETE FROM ${table} WHERE created_at < now() - interval '25 hours'`, []); },
+  };
+}
