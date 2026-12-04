@@ -18,3 +18,4 @@ export { integrataRoutes, type IntegrataRoutesOptions } from './integrataRoutes.
 export { calendarDay, addDays, type CalendarDay } from './dates.js';
 export { definePermissions, type Permissions, type PermissionGroup, type PermissionItem, type RoleDef, type PermissionSource, type Features } from './permissions.js';
 export { newTenantAlert, platformAlertRecipients, type NewTenantAlert } from './platformAlerts.js';
+export { secretBox, type SecretBox } from './secrets.js';
