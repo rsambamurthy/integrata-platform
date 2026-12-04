@@ -118,7 +118,7 @@ Same model in every product (as VendorGate and Quayly already do):
 | Web | React 18, Vite, react-router 7, `@integrata/ui` |
 | Tests | vitest (server), Playwright (browser). Every change ships with tests. |
 | Deploy | Dockerfile, Railway, health check at `/api/health`, works with 2+ replicas |
-| AI | Anthropic SDK through the kit's AI helpers (see 5.3) |
+| AI | Anthropic SDK through the kit's AI helpers (see 5.4) |
 
 ### 3.2 Tenancy
 - New products: shared tables with a `tenant_id` column on every tenant table, enforced in one data-access layer.
@@ -212,9 +212,22 @@ First links to build (from the end-to-end journey):
 
 ### 5.2 Data
 - Audit log for every change a person makes (who, what, before/after).
-- Backups and restore scripts; personal data export and erasure (DPDP Act).
+- Personal data export and erasure (DPDP Act).
 
-### 5.3 AI
+### 5.3 Backups (decided 4 Dec 2026)
+Every product's database is backed up — the product that owns the data owns its backups. When data moves to another
+product (Gold's accounting to Integrata Ledger), both keep their own: the receiving product from the day it is
+deployed, the sending one for everything it still holds.
+- **Automatic**: a daily and a weekly backup of every production database (on Railway: the database service's backup
+  schedules, daily + weekly).
+- **Before risky changes**: a backup taken by hand, and named for the change, before a schema change on live data or a
+  data migration between products.
+- **No database goes live without a schedule.** The deploy checklist of every product asks for it, and a new product's
+  first deploy sets it.
+- **Restore is tested**: at least once a quarter, restore the latest backup into a scratch database and run the
+  product's health check against it; record the date in the product's README.
+
+### 5.4 AI
 - Send the AI the least it needs. Where the task allows, use VendorGate's privacy mode: names and identifiers
   replaced with placeholders (`pseudonymise`), a `leaks()` check before sending, values put back locally.
 - Keep "what the AI saw" with the record.
