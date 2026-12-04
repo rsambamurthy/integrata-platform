@@ -128,3 +128,23 @@ describe('event contracts', () => {
     expect(Object.keys(EVENT_DATA)).toContain('shipment.created');
   });
 });
+
+describe('idempotency: the answer is stored before it is sent', () => {
+  it('a retry sent the moment the first answer arrives gets the same answer, even from a slow store', async () => {
+    const inner = memoryStore();
+    // A store whose finish() takes a while, like a database under load.
+    const slow = { ...inner, finish: async (...a: Parameters<typeof inner.finish>) => { await new Promise((r) => setTimeout(r, 50)); return inner.finish(...a); } };
+    const app = express();
+    app.use(express.json());
+    app.use(idempotency({ store: slow, scope: () => 't1' }));
+    let n = 0;
+    app.post('/things', (_req, res) => { res.status(201).json({ id: ++n }); });
+    const first = await request(app).post('/things').set('Idempotency-Key', 'retry-at-once-1').send({ a: 1 });
+    const again = await request(app).post('/things').set('Idempotency-Key', 'retry-at-once-1').send({ a: 1 });
+    expect(first.status).toBe(201);
+    expect(again.status).toBe(201);
+    expect(again.body).toEqual({ id: 1 });
+    expect(again.headers['idempotent-replayed']).toBe('true');
+    expect(n).toBe(1);
+  });
+});
