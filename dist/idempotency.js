@@ -32,10 +32,12 @@ export function idempotency(opts) {
             if (!(await opts.store.begin(scope, key, hash)))
                 throw new ApiError(409, 'A request with this Idempotency-Key is still being processed', 'IDEMPOTENCY_IN_PROGRESS');
             const json = res.json.bind(res);
+            // The answer is stored before it is sent, so a client that retries as soon as it has the answer gets the same
+            // answer back, never "still being processed". If storing fails the answer is still sent.
             res.json = (body) => {
                 const done = res.statusCode >= 500 ? opts.store.release(scope, key) : opts.store.finish(scope, key, res.statusCode, body);
-                done.catch(() => { });
-                return json(body);
+                done.then(() => json(body), () => json(body));
+                return res;
             };
             res.on('close', () => { if (!res.writableFinished)
                 opts.store.release(scope, key).catch(() => { }); });
