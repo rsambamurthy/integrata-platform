@@ -180,6 +180,23 @@ export declare function ledgerClient(c: LedgerConnection & {
     };
     reports: {
         trialBalance: (asOf: string) => Promise<Json>;
+        /** Each account's posted debits and credits in a period, by code (for products that draw their own statements). */
+        accountTotals: (p: {
+            from?: string;
+            to: string;
+        }) => Promise<{
+            from: string | null;
+            to: string;
+            rows: {
+                code: string;
+                debit: {
+                    amount: string;
+                };
+                credit: {
+                    amount: string;
+                };
+            }[];
+        }>;
         ledger: (p: {
             accountId: string;
             partyId?: string;

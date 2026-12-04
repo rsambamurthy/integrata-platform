@@ -113,6 +113,8 @@ export function ledgerClient(c: LedgerConnection & { key: string }) {
     },
     reports: {
       trialBalance: (asOf: string) => v<Json>('GET', `/reports/trial-balance${q({ asOf })}`),
+      /** Each account's posted debits and credits in a period, by code (for products that draw their own statements). */
+      accountTotals: (p: { from?: string; to: string }) => v<{ from: string | null; to: string; rows: { code: string; debit: { amount: string }; credit: { amount: string } }[] }>('GET', `/reports/account-totals${q(p)}`),
       ledger: (p: { accountId: string; partyId?: string; from: string; to: string }) => v<Json>('GET', `/reports/ledger${q(p)}`),
       profitAndLoss: (from: string, to: string) => v<Json>('GET', `/reports/profit-and-loss${q({ from, to })}`),
       balanceSheet: (asOf: string) => v<Json>('GET', `/reports/balance-sheet${q({ asOf })}`),
