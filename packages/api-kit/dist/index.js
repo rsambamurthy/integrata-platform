@@ -7,3 +7,4 @@ export { money, Money, ListQuery, pageOf, listAnswer } from './values.js';
 export { checkTarget, isPrivateIp, TARGET_MESSAGES } from './target.js';
 export { PurchaseOrderData, ShipmentData, PurchaseOrderAcceptedData, ReadinessNoticeData, FreightEnquiryData, FreightQuotationData, FreightQuotationAcceptedData, TransportDocumentData, FreightInvoiceData, FileData, FREIGHT_MODES, EVENT_DATA } from './contracts.js';
 export { inboundEvents, deliveryOutcome, Envelope } from './inbound.js';
+export { ledgerClient, ledgerPlatform, LedgerError } from './ledger.js';

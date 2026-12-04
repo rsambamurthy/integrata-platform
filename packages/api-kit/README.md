@@ -58,3 +58,4 @@ Build, commit `dist/`, then `git subtree split --prefix packages/api-kit` and pu
 
 Contracts are zod 4 schemas. OpenAPI comes from zod's own `z.toJSONSchema` (OpenAPI 3.0 style `nullable`, input view), so
 `zod-to-json-schema` is no longer needed.
+- `ledgerPlatform` / `ledgerClient` (0.5.0): the Integrata Ledger client — companies and keys (platform), migration steps, vouchers with Idempotency-Key, cancel by source, reports; errors as `LedgerError`.
