@@ -64,3 +64,8 @@ An i18n core (one `t()` with plural rules and right-to-left) once a second produ
 person) and `togglePermission` — the Roles screen every product shares. The catalogue comes from the product's API
 (server kit `definePermissions`). Styles: `@integrata/ui/roles.css` (namespaced `ig-…`, works without the rest of the
 kit's stylesheet, so products not yet on it can use these screens).
+
+## Stat tiles on their own (0.5.1)
+
+`Stat` / `StatGrid` are styled by `@integrata/ui/stats.css`: `.stat*` classes only, with a fallback for every token, so
+a product not yet on the kit's stylesheet (SmartAppt Gold's web app) can load it alone. The full `styles.css` imports it.
