@@ -12,6 +12,7 @@ The public API and events of every Integratatech.ai product (Integrata Standard 
 | `checkTarget`, `isPrivateIp`, `TARGET_MESSAGES` | outbound addresses: https and public in production |
 | `idempotency({ store, scope })`, `memoryStore`, `IdempotencyStore` | `Idempotency-Key` on writes: same key + body → first answer again (24 h) |
 | `sqlStore(query)`, `IDEMPOTENCY_TABLE_SQL` (0.4) | The same store in PostgreSQL for any product with a pg pool; `sweep()` drops answers after 25 h |
+| `ledgerPlatform`, `ledgerClient`, `LedgerError` (0.5) | The Integrata Ledger client: companies and keys (platform token); migration steps, vouchers with Idempotency-Key, cancel by source, reports (company key) |
 | `openApi`, `breakingChanges`, `ApiRoute` | OpenAPI 3.1 from the routes' zod schemas; CI check for breaking changes |
 | `money`, `Money`, `ListQuery`, `pageOf`, `listAnswer` | `{ amount: "12.00", currency }`, `page` / `pageSize` / `since` |
 | `PurchaseOrderData`, `ShipmentData`, `PurchaseOrderAcceptedData`, `EVENT_DATA` | event data shared by sender and receiver |
