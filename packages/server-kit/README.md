@@ -85,6 +85,7 @@ A message written in a schema always wins.
   (401 without permissions, 403 `PERMISSION_DENIED`). Pure data + functions: screens get the catalogue from the API.
 
 - `newTenantAlert(...)` / `platformAlertRecipients()` (0.7.0) — the email to the platform owner when a tenant signs up
+- `secretBox(key, previous?)` (0.8.0) — AES-256-GCM for secrets kept in a database (API keys of other systems, credentials), VendorGate's format, key rotation; `SECRETS_KEY` from `openssl rand -base64 32`
   (subject, plain text in IST, console link); recipients from `PLATFORM_ALERT_EMAILS`. Products send it with their own
   mailer and never let it fail a sign-up.
 
