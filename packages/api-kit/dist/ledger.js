@@ -92,6 +92,14 @@ export function ledgerClient(c) {
             create: (body, idempotencyKey) => v('POST', '/vouchers', body, idempotencyKey ? { 'idempotency-key': idempotencyKey } : undefined),
             get: (id) => v('GET', `/vouchers/${id}`),
             cancelBySource: (body) => v('POST', '/vouchers/cancel-by-source', body),
+            /**
+             * Keep the voucher for one of the product's own records in step with it: send the whole entry as it now stands
+             * (lines by account code and partner reference, the product's number and status); Ledger creates, posts,
+             * cancels or replaces. A 422 `NOT_IN_LEDGER` lists the accounts / partners to send first.
+             */
+            syncExternal: (ref, body) => v('PUT', `/vouchers/external/${encodeURIComponent(ref)}`, body),
+            /** The product deleted the record: cancel its voucher (`ABSENT` when there is none). */
+            cancelExternal: (ref, reason) => v('POST', `/vouchers/external/${encodeURIComponent(ref)}/cancel`, { reason }),
         },
         reports: {
             trialBalance: (asOf) => v('GET', `/reports/trial-balance${q({ asOf })}`),

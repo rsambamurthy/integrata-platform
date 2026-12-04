@@ -11,6 +11,11 @@
  * here, not re-typed, so Ledger stays their one definition.
  */
 
+export interface ExternalResult {
+  result: 'CREATED' | 'UNCHANGED' | 'POSTED' | 'UPDATED' | 'REPLACED' | 'CANCELLED' | 'ABSENT';
+  voucher: { id: string; number: string | null; status: string } | null;
+}
+
 export class LedgerError extends Error {
   constructor(public status: number, message: string, public code?: string, public details?: unknown) {
     super(message);
@@ -97,6 +102,14 @@ export function ledgerClient(c: LedgerConnection & { key: string }) {
       create: (body: Json, idempotencyKey?: string) => v<Json & { id: string; number: string | null }>('POST', '/vouchers', body, idempotencyKey ? { 'idempotency-key': idempotencyKey } : undefined),
       get: (id: string) => v<Json>('GET', `/vouchers/${id}`),
       cancelBySource: (body: { type: string; id: string; reason: string }) => v<{ items: Json[] }>('POST', '/vouchers/cancel-by-source', body),
+      /**
+       * Keep the voucher for one of the product's own records in step with it: send the whole entry as it now stands
+       * (lines by account code and partner reference, the product's number and status); Ledger creates, posts,
+       * cancels or replaces. A 422 `NOT_IN_LEDGER` lists the accounts / partners to send first.
+       */
+      syncExternal: (ref: string, body: Json) => v<ExternalResult>('PUT', `/vouchers/external/${encodeURIComponent(ref)}`, body),
+      /** The product deleted the record: cancel its voucher (`ABSENT` when there is none). */
+      cancelExternal: (ref: string, reason: string) => v<ExternalResult>('POST', `/vouchers/external/${encodeURIComponent(ref)}/cancel`, { reason }),
     },
     reports: {
       trialBalance: (asOf: string) => v<Json>('GET', `/reports/trial-balance${q({ asOf })}`),

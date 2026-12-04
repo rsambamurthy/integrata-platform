@@ -36,6 +36,17 @@ describe('Integrata Ledger client', () => {
     expect(calls[1].init.body).toBeUndefined();
   });
 
+  it('keeps a product record in step: PUT the entry, POST a cancel, with the reference escaped', async () => {
+    const { f, calls } = fake(() => ({ status: 200, body: { result: 'CREATED', voucher: { id: 'v1', number: 'RV-1', status: 'POSTED' } } }));
+    const l = ledgerClient({ url: 'https://ledger.example', key: 'lg_abc', fetch: f });
+    expect((await l.vouchers.syncExternal('je/1', { type: 'RV', status: 'POSTED' })).result).toBe('CREATED');
+    await l.vouchers.cancelExternal('je/1', 'Deleted in Gold');
+    expect(calls[0].init.method).toBe('PUT');
+    expect(calls[0].url).toBe('https://ledger.example/api/v1/vouchers/external/je%2F1');
+    expect(calls[1].url).toBe('https://ledger.example/api/v1/vouchers/external/je%2F1/cancel');
+    expect(JSON.parse(calls[1].init.body as string)).toEqual({ reason: 'Deleted in Gold' });
+  });
+
   it("turns Ledger's error body into a LedgerError with its code and details", async () => {
     const { f } = fake(() => ({ status: 422, body: { error: 'Debits and credits differ', code: 'INVALID_VOUCHER', details: [{ path: 'lines' }] } }));
     const l = ledgerClient({ url: 'https://ledger.example', key: 'lg_abc', fetch: f });
