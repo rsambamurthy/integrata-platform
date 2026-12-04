@@ -1,6 +1,6 @@
 {
   "name": "@integrata/api-kit",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Integrata API kit: workspace API keys, signed webhooks (X-Integrata-*), the event envelope, Idempotency-Key and OpenAPI from zod for every Integratatech.ai product",
   "license": "UNLICENSED",
   "type": "module",
@@ -9,7 +9,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
   },
   "files": [
