@@ -69,3 +69,9 @@ kit's stylesheet, so products not yet on it can use these screens).
 
 `Stat` / `StatGrid` are styled by `@integrata/ui/stats.css`: `.stat*` classes only, with a fallback for every token, so
 a product not yet on the kit's stylesheet (SmartAppt Gold's web app) can load it alone. The full `styles.css` imports it.
+
+## Product switcher (0.6.0)
+
+`<AppFrame products={[…]}>` puts the product switcher on the top bar: a button that lists the Integrata products the
+person can open, the current one marked (`ProductSwitcher`, `SwitcherProduct { key, name, note?, href?, current?, icon? }`).
+With one product or none it is not shown. Icons `apps` and `ledger` were added.

@@ -17,6 +17,8 @@ const EN: Record<string, string> = {
   'frame.collapse': 'Collapse menu',
   'frame.expand': 'Expand menu',
   'frame.navigation': 'Navigation',
+  'frame.products': 'Integrata products',
+  'frame.current': 'You are here',
   'history.title': 'History',
   'history.empty': 'Nothing yet.',
   'table.empty': 'Nothing here yet',

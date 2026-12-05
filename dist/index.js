@@ -1,5 +1,6 @@
 export { AppFrame } from './AppFrame.js';
 export { NavIcon, ICONS } from './NavIcon.js';
+export { ProductSwitcher } from './ProductSwitcher.js';
 export { Modal, Alert, Empty, Badge, Button, Spinner } from './ui.js';
 export { Pager } from './Pager.js';
 export { TabStrip } from './TabStrip.js';
