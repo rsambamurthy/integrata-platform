@@ -10,6 +10,33 @@
  * Request and answer bodies are described by Ledger's OpenAPI (`/api/v1/openapi.json`); they are passed through
  * here, not re-typed, so Ledger stays their one definition.
  */
+export interface LedgerVouchers {
+    from: string | null;
+    to: string | null;
+    truncated: boolean;
+    vouchers: {
+        id: string;
+        number: string | null;
+        type: string;
+        date: string;
+        narration: string;
+        externalRef: string | null;
+        createdAt: string;
+        lines: {
+            id: string;
+            accountCode: string;
+            partyRef: string | null;
+            partyName: string | null;
+            debit: {
+                amount: string;
+            };
+            credit: {
+                amount: string;
+            };
+            narration: string | null;
+        }[];
+    }[];
+}
 export interface ExternalResult {
     result: 'CREATED' | 'UNCHANGED' | 'POSTED' | 'UPDATED' | 'REPLACED' | 'CANCELLED' | 'ABSENT';
     voucher: {
@@ -197,6 +224,13 @@ export declare function ledgerClient(c: LedgerConnection & {
                 };
             }[];
         }>;
+        /** Posted vouchers with all their lines, optionally only those touching some accounts (codes). */
+        vouchers: (p: {
+            from?: string;
+            to?: string;
+            accounts?: string[];
+            partyKind?: string;
+        }) => Promise<LedgerVouchers>;
         ledger: (p: {
             accountId: string;
             partyId?: string;

@@ -36,6 +36,8 @@ describe('Integrata Ledger client', () => {
     expect(calls[1].init.body).toBeUndefined();
     await l.reports.accountTotals({ to: '2027-03-31' });
     expect(calls[2].url).toBe('https://ledger.example/api/v1/reports/account-totals?to=2027-03-31');
+    await l.reports.vouchers({ to: '2027-03-31', accounts: ['1001', '1002'] });
+    expect(calls[3].url).toBe('https://ledger.example/api/v1/reports/vouchers?to=2027-03-31&accounts=1001%2C1002');
   });
 
   it('keeps a product record in step: PUT the entry, POST a cancel, with the reference escaped', async () => {
