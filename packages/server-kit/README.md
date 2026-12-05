@@ -93,3 +93,10 @@ A message written in a schema always wins.
 
 The kit is ESM. A CommonJS product (e.g. SmartAppt Gold) loads it with `require()` on Node 20.19+ / 22.12+
 (`require(esm)`); the package's `exports` carry a `default` condition for that. TypeScript: `"module": "nodenext"`.
+
+## AI privacy mode (0.9.0)
+
+`identifiers(...values)`, `leaks(payload, ids)`, `pseudonymise(text, ids, tokens?)`, `reidentify(text, tokens)` —
+VendorGate's privacy mode (Integrata Standard §5.4) in one copy: names and numbers swapped for `[VALUE-n]` before text
+goes to an AI provider, a guard that refuses to send when an identifying value is still there, and the values put back
+in the answer. ComplyDesk's meeting drafting uses it; VendorGate moves its copy to the kit next.

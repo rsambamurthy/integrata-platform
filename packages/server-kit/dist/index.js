@@ -18,3 +18,4 @@ export { calendarDay, addDays } from './dates.js';
 export { definePermissions } from './permissions.js';
 export { newTenantAlert, platformAlertRecipients } from './platformAlerts.js';
 export { secretBox } from './secrets.js';
+export { identifiers, leaks, pseudonymise, reidentify } from './aiPrivacy.js';
