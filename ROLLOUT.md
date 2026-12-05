@@ -85,3 +85,6 @@ Each step is useful on its own. VendorGate moves first in every step because it 
 - [ ] One Razorpay billing service with GST invoices (VendorGate's), used by every product
 - [ ] One platform console for Integrata admins
 - [ ] Bring ComplyDesk, Creditum, design-studio and the ERP onto the kits
+- [x] `@integrata/compliance-kit` 0.1: dates, rule matching, filing stages and maker-checker moves — ComplyDesk India imports it;
+      ComplyDesk UK (`rsambamurthy/complydesk-uk`) is built on it
+- [ ] compliance-kit next: obligation sync, reminders digest, buckets, then the shared ComplyDesk screens
