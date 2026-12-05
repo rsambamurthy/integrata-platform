@@ -9,4 +9,4 @@ export { checkTarget, isPrivateIp, TARGET_MESSAGES, type TargetRules } from './t
 export { PurchaseOrderData, ShipmentData, PurchaseOrderAcceptedData, ReadinessNoticeData, FreightEnquiryData, FreightQuotationData,
   FreightQuotationAcceptedData, TransportDocumentData, FreightInvoiceData, FileData, FREIGHT_MODES, EVENT_DATA, type ContractEvent } from './contracts.js';
 export { inboundEvents, deliveryOutcome, Envelope, type InboundLink, type InboundOptions } from './inbound.js';
-export { ledgerClient, ledgerPlatform, LedgerError, type ExternalResult, type LedgerClient, type LedgerPlatform, type LedgerConnection } from './ledger.js';
+export { ledgerClient, ledgerPlatform, LedgerError, type ExternalResult, type LedgerVouchers, type LedgerClient, type LedgerPlatform, type LedgerConnection } from './ledger.js';
