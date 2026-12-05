@@ -84,7 +84,11 @@ Each step is useful on its own. VendorGate moves first in every step because it 
 - [ ] Shared tenants and plans: the company as the customer in every product (phase 2, with billing)
 - [ ] One Razorpay billing service with GST invoices (VendorGate's), used by every product
 - [ ] One platform console for Integrata admins
-- [ ] Bring ComplyDesk, Creditum, design-studio and the ERP onto the kits
+- [x] ComplyDesk on the kits (5 Dec 2026): screens on `@integrata/ui` 0.6.1 (its icons moved into the kit), server on
+      `@integrata/server-kit` 0.9 (pg-boss jobs, pino, zod 4, CSP, rate limits, staff two-factor, AI privacy mode moved
+      from VendorGate), `/api/v1` + webhooks on `@integrata/api-kit`, DPDP export / erasure, Playwright tests
+- [ ] Bring Creditum, design-studio and the ERP onto the kits
+- [ ] Merge the release branches `ui-complydesk` (ui 0.6.1) and `server-kit-privacy` (server-kit 0.9.0) into main
 - [x] `@integrata/compliance-kit` 0.1: dates, rule matching, filing stages and maker-checker moves — ComplyDesk India imports it;
       ComplyDesk UK (`rsambamurthy/complydesk-uk`) is built on it
 - [ ] compliance-kit next: obligation sync, reminders digest, buckets, then the shared ComplyDesk screens
