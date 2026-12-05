@@ -5,6 +5,7 @@
  * In Arabic the whole frame mirrors (sidebar on the right) through logical CSS properties.
  */
 import { type ReactNode } from 'react';
+import { type SwitcherProduct } from './ProductSwitcher.js';
 export interface FrameLink {
     to: string;
     label: string;
@@ -21,7 +22,7 @@ export interface FrameGroup {
     items: FrameLink[];
 }
 export type FrameEntry = FrameLink | FrameGroup;
-export declare function AppFrame({ prefsKey, logoUrl, logo, product, workspace, entries, actions, search, user, navLabel, menuLabels, sideFoot, children }: {
+export declare function AppFrame({ prefsKey, logoUrl, logo, product, workspace, entries, actions, products, search, user, navLabel, menuLabels, sideFoot, children }: {
     prefsKey: string;
     logoUrl?: string | null;
     /** A logo element instead of a URL (shown inside the white logo tile). */
@@ -32,6 +33,8 @@ export declare function AppFrame({ prefsKey, logoUrl, logo, product, workspace, 
     entries: FrameEntry[];
     /** Icon buttons and switches on the right of the top bar. */
     actions?: ReactNode;
+    /** The Integrata products the person can open, for the product switcher on the top bar (none: no switcher). */
+    products?: SwitcherProduct[];
     /** A search box next to the workspace chip. */
     search?: ReactNode;
     /** The user chip (avatar, name, role); `to` makes it a link. */
