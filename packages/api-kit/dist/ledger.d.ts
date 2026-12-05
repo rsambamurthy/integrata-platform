@@ -205,6 +205,21 @@ export declare function ledgerClient(c: LedgerConnection & {
         /** The product deleted the record: cancel its voucher (`ABSENT` when there is none). */
         cancelExternal: (ref: string, reason: string) => Promise<ExternalResult>;
     };
+    /**
+     * "Open in Integrata Ledger": a one-time link (two minutes) that signs one of the product's people in to Ledger's
+     * screens, read-only. Send the browser to `url` straight away.
+     */
+    handover: (body: {
+        user: {
+            ref: string;
+            name: string;
+            email?: string | null;
+        };
+        returnUrl?: string | null;
+    }) => Promise<{
+        url: string;
+        expiresAt: string;
+    }>;
     reports: {
         trialBalance: (asOf: string) => Promise<Json>;
         /** Each account's posted debits and credits in a period, by code (for products that draw their own statements). */
