@@ -105,6 +105,8 @@ export function ledgerClient(c) {
             trialBalance: (asOf) => v('GET', `/reports/trial-balance${q({ asOf })}`),
             /** Each account's posted debits and credits in a period, by code (for products that draw their own statements). */
             accountTotals: (p) => v('GET', `/reports/account-totals${q(p)}`),
+            /** Posted vouchers with all their lines, optionally only those touching some accounts (codes). */
+            vouchers: (p) => v('GET', `/reports/vouchers${q({ ...p, accounts: p.accounts?.join(',') })}`),
             ledger: (p) => v('GET', `/reports/ledger${q(p)}`),
             profitAndLoss: (from, to) => v('GET', `/reports/profit-and-loss${q({ from, to })}`),
             balanceSheet: (asOf) => v('GET', `/reports/balance-sheet${q({ asOf })}`),

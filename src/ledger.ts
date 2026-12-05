@@ -11,6 +11,14 @@
  * here, not re-typed, so Ledger stays their one definition.
  */
 
+export interface LedgerVouchers {
+  from: string | null; to: string | null; truncated: boolean;
+  vouchers: {
+    id: string; number: string | null; type: string; date: string; narration: string; externalRef: string | null; createdAt: string;
+    lines: { id: string; accountCode: string; partyRef: string | null; partyName: string | null; debit: { amount: string }; credit: { amount: string }; narration: string | null }[];
+  }[];
+}
+
 export interface ExternalResult {
   result: 'CREATED' | 'UNCHANGED' | 'POSTED' | 'UPDATED' | 'REPLACED' | 'CANCELLED' | 'ABSENT';
   voucher: { id: string; number: string | null; status: string } | null;
@@ -115,6 +123,9 @@ export function ledgerClient(c: LedgerConnection & { key: string }) {
       trialBalance: (asOf: string) => v<Json>('GET', `/reports/trial-balance${q({ asOf })}`),
       /** Each account's posted debits and credits in a period, by code (for products that draw their own statements). */
       accountTotals: (p: { from?: string; to: string }) => v<{ from: string | null; to: string; rows: { code: string; debit: { amount: string }; credit: { amount: string } }[] }>('GET', `/reports/account-totals${q(p)}`),
+      /** Posted vouchers with all their lines, optionally only those touching some accounts (codes). */
+      vouchers: (p: { from?: string; to?: string; accounts?: string[]; partyKind?: string }) =>
+        v<LedgerVouchers>('GET', `/reports/vouchers${q({ ...p, accounts: p.accounts?.join(',') })}`),
       ledger: (p: { accountId: string; partyId?: string; from: string; to: string }) => v<Json>('GET', `/reports/ledger${q(p)}`),
       profitAndLoss: (from: string, to: string) => v<Json>('GET', `/reports/profit-and-loss${q({ from, to })}`),
       balanceSheet: (asOf: string) => v<Json>('GET', `/reports/balance-sheet${q({ asOf })}`),
