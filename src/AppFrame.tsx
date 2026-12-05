@@ -9,6 +9,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { NavIcon } from './NavIcon.js';
 import { monogram } from './format.js';
 import { kt } from './text.js';
+import { ProductSwitcher, type SwitcherProduct } from './ProductSwitcher.js';
 
 export interface FrameLink { to: string; label: string; icon: string; end?: boolean; count?: number; countLabel?: string; tag?: string }
 export interface FrameGroup { key: string; label: string; icon: string; items: FrameLink[] }
@@ -25,7 +26,7 @@ function usePrefs(key: string) {
 
 const DOTS = ['#a855f7', '#3b82f6', '#2563eb', '#0ea5e9', '#14b8a6', '#22c55e', '#f59e0b', '#ef4444', '#ec4899', '#6366f1'];
 
-export function AppFrame({ prefsKey, logoUrl, logo, product, workspace, entries, actions, search, user, navLabel, menuLabels, sideFoot, children }: {
+export function AppFrame({ prefsKey, logoUrl, logo, product, workspace, entries, actions, products, search, user, navLabel, menuLabels, sideFoot, children }: {
   prefsKey: string;
   logoUrl?: string | null;
   /** A logo element instead of a URL (shown inside the white logo tile). */
@@ -36,6 +37,8 @@ export function AppFrame({ prefsKey, logoUrl, logo, product, workspace, entries,
   entries: FrameEntry[];
   /** Icon buttons and switches on the right of the top bar. */
   actions?: ReactNode;
+  /** The Integrata products the person can open, for the product switcher on the top bar (none: no switcher). */
+  products?: SwitcherProduct[];
   /** A search box next to the workspace chip. */
   search?: ReactNode;
   /** The user chip (avatar, name, role); `to` makes it a link. */
@@ -88,7 +91,7 @@ export function AppFrame({ prefsKey, logoUrl, logo, product, workspace, entries,
         <span className="af-chip" title={workspace}><NavIcon name="workspace" size={14} /><span>{workspace}</span></span>
         {search}
         <span className="af-spacer" />
-        <div className="af-actions">{actions}</div>
+        <div className="af-actions">{products && products.length > 1 && <ProductSwitcher products={products} />}{actions}</div>
         <UserChip />
       </header>
       <div className="af-body">
