@@ -46,6 +46,13 @@ export const ICONS = {
     logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
     apps: 'M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z',
     ledger: 'M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zM8 9h8M8 13h8M8 17h5',
+    // ComplyDesk
+    clients: 'M3 21V8l9-5 9 5v13M9 21v-6h6v6M3 21h18',
+    calendar: 'M3 5h18v16H3zM3 9h18M8 3v4M16 3v4M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2',
+    rules: 'M4 6h16M4 12h10M4 18h7M17 15l2 2 3-4',
+    upload: 'M12 16V4M7 9l5-5 5 5M4 20h16',
+    shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+    meeting: 'M4 18v-1a4 4 0 014-4h8a4 4 0 014 4v1M12 10a3 3 0 100-6 3 3 0 000 6M3 21h18',
 };
 export function NavIcon({ name, size = 18 }) {
     return (_jsx("svg", { className: "nav-icon", width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: "false", children: _jsx("path", { d: ICONS[name] ?? '' }) }));
