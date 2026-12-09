@@ -19,3 +19,4 @@ export { definePermissions } from './permissions.js';
 export { newTenantAlert, platformAlertRecipients } from './platformAlerts.js';
 export { secretBox } from './secrets.js';
 export { identifiers, leaks, pseudonymise, reidentify } from './aiPrivacy.js';
+export { createStorage, storageEnvShape, storageEnvProblems, storageConfigFromEnv, safeKey, localDriver, contentDisposition, scanBuffer, clamScan, sniffType, pdfLooksActive, cleanFileName, typesInWords, FILE_TYPES, DEFAULT_TYPES, PDF, PNG, JPEG, WEBP, HEIC, DOCX, XLSX, CSV } from './storage/index.js';
