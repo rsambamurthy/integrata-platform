@@ -73,3 +73,7 @@ input[type=checkbox], input[type=radio] { width: auto; min-height: 0; padding: 0
 .choice-list button { width: 100%; text-align: start; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px;
   border: 1px solid var(--ig-line); border-radius: var(--ig-radius); background: var(--ig-card); color: var(--ig-ink); font: inherit; cursor: pointer; }
 .choice-list button:hover, .choice-list button:focus-visible { border-color: var(--ig-brand); background: var(--ig-brand-50); }
+
+/* A card without padding (a table edge to edge) still pads its title row, like the toolbar above a table. */
+.card:not(.pad) > .card-title { margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--ig-line); }
+.card:not(.pad) > .card-title h3 { font-size: 15px; }
