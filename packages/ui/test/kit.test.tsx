@@ -47,6 +47,40 @@ describe('branding', () => {
   it('marks the product', () => { setProduct('quayly'); expect(document.documentElement.dataset.product).toBe('quayly'); });
 });
 
+describe('product switcher', () => {
+  it('lists the products on the top bar, the current one marked, the others as links', () => {
+    const products = [
+      { key: 'gold', name: 'SmartAppt Gold', note: 'Park Avenue', href: 'https://gold.example/accounting', icon: 'workspace' },
+      { key: 'ledger', name: 'Integrata Ledger', note: 'Books', current: true, icon: 'ledger' },
+    ];
+    const frame = renderToStaticMarkup(
+      <MemoryRouter><AppFrame prefsKey="t" product="Integrata Ledger" workspace="Park Avenue" user={{ initials: 'AT', name: 'Asha' }} entries={[]} products={products}><p>x</p></AppFrame></MemoryRouter>);
+    expect(frame).toContain('aria-label="Integrata products"');
+    const none = renderToStaticMarkup(
+      <MemoryRouter><AppFrame prefsKey="t" product="Quayly" workspace="Acme" user={{ initials: 'AR', name: 'Anita' }} entries={[]} products={[products[1]]}><p>x</p></AppFrame></MemoryRouter>);
+    expect(none).not.toContain('Integrata products');
+  });
+
+  it('opens a menu with a link to each other product', async () => {
+    const { ProductSwitcher } = await import('../src/index');
+    const div = document.createElement('div');
+    document.body.appendChild(div);
+    const { createRoot } = await import('react-dom/client');
+    const { act } = await import('react');
+    const root = createRoot(div);
+    await act(async () => root.render(<ProductSwitcher products={[
+      { key: 'gold', name: 'SmartAppt Gold', href: 'https://gold.example/' }, { key: 'ledger', name: 'Integrata Ledger', current: true },
+    ]} />));
+    await act(async () => (div.querySelector('button') as HTMLButtonElement).click());
+    const link = div.querySelector('a.af-switch-item') as HTMLAnchorElement;
+    expect(link.href).toBe('https://gold.example/');
+    expect(div.querySelector('[aria-current="page"]')?.textContent).toContain('Integrata Ledger');
+    await act(async () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })));
+    expect(div.querySelector('.af-switch-menu')).toBeNull();
+    root.unmount();
+  });
+});
+
 describe('components', () => {
   it('renders the frame with groups, the active page and a breadcrumb', () => {
     const html = renderToStaticMarkup(

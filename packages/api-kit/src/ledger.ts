@@ -119,6 +119,12 @@ export function ledgerClient(c: LedgerConnection & { key: string }) {
       /** The product deleted the record: cancel its voucher (`ABSENT` when there is none). */
       cancelExternal: (ref: string, reason: string) => v<ExternalResult>('POST', `/vouchers/external/${encodeURIComponent(ref)}/cancel`, { reason }),
     },
+    /**
+     * "Open in Integrata Ledger": a one-time link (two minutes) that signs one of the product's people in to Ledger's
+     * screens, read-only. Send the browser to `url` straight away.
+     */
+    handover: (body: { user: { ref: string; name: string; email?: string | null }; returnUrl?: string | null }) =>
+      v<{ url: string; expiresAt: string }>('POST', '/handover', body),
     reports: {
       trialBalance: (asOf: string) => v<Json>('GET', `/reports/trial-balance${q({ asOf })}`),
       /** Each account's posted debits and credits in a period, by code (for products that draw their own statements). */
