@@ -41,8 +41,10 @@ Each step is useful on its own. VendorGate moves first in every step because it 
 - [x] VendorGate imports the kits instead of its own copies: logger, `HttpError` / `ah`, error handler, security headers,
       no-store, CSRF guard, `/api/health`, pg-boss queue, TOTP, Excel helpers, `toCsv`, LibreOffice; My account and the
       platform console's enrolment use the kit's two-factor pieces — 28 browser tests pass, My account identical
-- [ ] Then move sessions, permissions engine, audit log, mailer, storage drivers, `defineModule`, `defineAlgorithm`,
-      AI privacy helpers
+- [x] server-kit 0.10.0: storage drivers (local, S3-compatible, Azure), upload checks, ClamAV and file names moved from
+      VendorGate (`createStorage`); VendorGate's `integrations/storage` only configures the kit — first step of
+      Integrata Documents
+- [ ] Then move sessions, permissions engine, audit log, mailer, `defineModule`, `defineAlgorithm`, AI privacy helpers
 - [ ] Add a tenant-context interface that works for both shared-table and schema-per-tenant
 
 ## Step 4 — `@integrata/api-kit`
