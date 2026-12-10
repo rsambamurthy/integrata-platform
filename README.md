@@ -124,3 +124,25 @@ await storage.sendStoredFile(res, row);                                         
 
 Error codes: `TYPE_NOT_ALLOWED`, `TOO_LARGE`, `INFECTED`, `SCAN_UNAVAILABLE`, `NOT_FOUND`. Storage keys are never built from
 names people type (`safeKey` refuses anything that could leave its folder).
+
+## Sign-in sessions, passwords, audit log, email (0.11.0)
+
+The pieces every product had its own copy of (VendorGate, Quayly, the account service), once.
+
+```ts
+import { runKitMigrations, createSessions, createAudit, createMailer, hashPassword, checkPassword, assertStrongPassword } from '@integrata/server-kit';
+await runKitMigrations(client);                         // kit_sessions, kit_audit_log — recorded in kit_migrations
+const sessions = createSessions({ db: pool, cookieName: 'dm_session', secure: env.production });
+app.get('/api/me', sessions.require(), (req, res) => res.json(req.signedIn));
+const audit = createAudit(pool);
+await audit.write({ tenantId, actor: { type: 'USER', id, name }, action: 'DOCUMENT_ADDED', subject: { type: 'document', id: docId } });
+const mailer = createMailer({ smtpUrl: env.SMTP_URL, from: env.MAIL_FROM, production: env.production });
+```
+
+| Piece | What |
+|---|---|
+| `createSessions` | Cookie holds a random token, the table its SHA-256. `start` (replaces the browser's old session), `load`, `finishTwoStep`, `switchTenant`, `end`, `endAllFor` (every device, optionally keeping one), `listFor` (signed-in devices), `purgeExpired`; `require()` answers 401 `SIGNED_OUT` / `TWO_STEP_PENDING` and 403 `WRONG_SESSION` (workspace vs platform), and sets `req.signedIn`. 14-day life, 3-day idle by default |
+| Passwords | `hashPassword` / `checkPassword` (bcrypt 12, the hashes products already store), `passwordProblem` / `assertStrongPassword` (10+ with letters and digits, or 16+; 400 `WEAK_PASSWORD`) |
+| `createAudit` | `write` (UPPER_SNAKE actions; actor USER / KEY / SYSTEM / PLATFORM with a name to show), `list` (paged, by subject, actor, action, dates), `purgeOlderThan` (retention — the only way rows leave; a trigger refuses UPDATE and DELETE otherwise) |
+| `createMailer` | SMTP when set (Resend, Zoho, SES), otherwise logged; `outbox` / `lastTo` outside production for tests; refuses line breaks in headers |
+| `runKitMigrations` | The kit's tables, recorded in `kit_migrations` (so version numbers never clash with the product's `schema_migrations`); `runMigrations` takes `table` for the same reason |

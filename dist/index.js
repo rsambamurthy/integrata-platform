@@ -20,3 +20,8 @@ export { newTenantAlert, platformAlertRecipients } from './platformAlerts.js';
 export { secretBox } from './secrets.js';
 export { identifiers, leaks, pseudonymise, reidentify } from './aiPrivacy.js';
 export { createStorage, storageEnvShape, storageEnvProblems, storageConfigFromEnv, safeKey, localDriver, contentDisposition, scanBuffer, clamScan, sniffType, pdfLooksActive, cleanFileName, typesInWords, FILE_TYPES, DEFAULT_TYPES, PDF, PNG, JPEG, WEBP, HEIC, DOCX, XLSX, CSV } from './storage/index.js';
+export { createSessions, readCookie, sha256, newToken } from './sessions.js';
+export { hashPassword, checkPassword, passwordProblem, assertStrongPassword } from './passwords.js';
+export { createAudit } from './audit.js';
+export { createMailer } from './mailer.js';
+export { runKitMigrations, kitMigrationsDir } from './kitMigrations.js';
