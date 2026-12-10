@@ -93,3 +93,34 @@ A message written in a schema always wins.
 
 The kit is ESM. A CommonJS product (e.g. SmartAppt Gold) loads it with `require()` on Node 20.19+ / 22.12+
 (`require(esm)`); the package's `exports` carry a `default` condition for that. TypeScript: `"module": "nodenext"`.
+
+## AI privacy mode (0.9.0)
+
+`identifiers(...values)`, `leaks(payload, ids)`, `pseudonymise(text, ids, tokens?)`, `reidentify(text, tokens)` —
+VendorGate's privacy mode (Integrata Standard §5.4) in one copy: names and numbers swapped for `[VALUE-n]` before text
+goes to an AI provider, a guard that refuses to send when an identifying value is still there, and the values put back
+in the answer. ComplyDesk's meeting drafting uses it; VendorGate moves its copy to the kit next.
+
+## File storage (0.10.0)
+
+VendorGate's storage moved here, so every product (and the Integrata Documents service) stores files one way.
+
+```ts
+import { createStorage, storageConfigFromEnv, storageEnvShape, PDF, DOCX } from '@integrata/server-kit';
+const env = z.object({ ...storageEnvShape(), UPLOAD_DIR: z.string().default('./uploads') }).parse(process.env);
+const storage = await createStorage(storageConfigFromEnv(env, { localDir: env.UPLOAD_DIR }));
+const stored = await storage.storeUpload(tenantId, `contracts/${id}`, req.file, { types: [PDF, DOCX] }); // save on the row
+await storage.sendStoredFile(res, row);                                                                // open it later
+```
+
+| Piece | What |
+|---|---|
+| `createStorage(config)` | `storeUpload`, `checkUpload` (check only, for callers with their own key), `readForDownload`, `readBytes`, `removeStored`, `sendStoredFile`, `driverFor`, `status`, `check` |
+| Drivers | `local` (development, on-premises), `s3` (AWS, Railway buckets, R2, MinIO, Wasabi), `azure` (Blob). Each row remembers its driver, so files stored locally before a move to the cloud still open. Cloud SDKs are optional peer dependencies, loaded only when chosen |
+| Checks on every upload | real type from the bytes (`sniffType`: PDF, PNG, JPG, WebP, HEIC, Word .docx, Excel .xlsx; CSV for a `.csv` name with plain text; macro Office files refused), PDFs with scripts refused, `maxBytes` (413 `TOO_LARGE`), clean file name (`cleanFileName`: no folders, control characters or leading dots; `unicodeNames` keeps letters of any language), SHA-256 |
+| Virus scan | `SCAN_PROVIDER=clamav`: `scan: 'inline'` (default) refuses infected files (400 `INFECTED`, 503 `SCAN_UNAVAILABLE` when clamd is down); `scan: 'later'` stores as `PENDING` for a job to run `scanBuffer` |
+| Reading | cloud: a signed link, 60 seconds unless `expiresInSeconds`, served with the stored type, `inline` or `attachment`; local: streamed in a sandbox (`nosniff`, CSP `sandbox`); a missing local file is 404 `NOT_FOUND` |
+| Settings | `storageEnvShape()` (spread into the product's env schema; VendorGate's names: `STORAGE_DRIVER`, `S3_*`, `AZURE_STORAGE_*`, `SCAN_PROVIDER`, `CLAMAV_*`), `storageEnvProblems`, `storageConfigFromEnv` |
+
+Error codes: `TYPE_NOT_ALLOWED`, `TOO_LARGE`, `INFECTED`, `SCAN_UNAVAILABLE`, `NOT_FOUND`. Storage keys are never built from
+names people type (`safeKey` refuses anything that could leave its folder).

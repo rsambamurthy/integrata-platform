@@ -19,3 +19,8 @@ export { calendarDay, addDays, type CalendarDay } from './dates.js';
 export { definePermissions, type Permissions, type PermissionGroup, type PermissionItem, type RoleDef, type PermissionSource, type Features } from './permissions.js';
 export { newTenantAlert, platformAlertRecipients, type NewTenantAlert } from './platformAlerts.js';
 export { secretBox, type SecretBox } from './secrets.js';
+export { identifiers, leaks, pseudonymise, reidentify } from './aiPrivacy.js';
+export { createStorage, storageEnvShape, storageEnvProblems, storageConfigFromEnv, safeKey, localDriver, contentDisposition, scanBuffer, clamScan,
+  sniffType, pdfLooksActive, cleanFileName, typesInWords, FILE_TYPES, DEFAULT_TYPES, PDF, PNG, JPEG, WEBP, HEIC, DOCX, XLSX, CSV,
+  type Storage, type StorageConfig, type StorageEnv, type StoredFile, type CheckedUpload, type UploadOptions, type ScanStatus, type StorageDriver,
+  type DriverName, type ReadOptions, type ScanResult, type FileType, type S3Config, type AzureConfig } from './storage/index.js';
