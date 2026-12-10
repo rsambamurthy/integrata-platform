@@ -1,7 +1,7 @@
 {
   "name": "@integrata/server-kit",
-  "version": "0.10.0",
-  "description": "Integrata server kit: Express security, errors, validation, logs, background jobs, Excel, CSV, file storage and two-step sign-in for every Integratatech.ai product",
+  "version": "0.11.0",
+  "description": "Integrata server kit: Express security, errors, validation, logs, background jobs, Excel, CSV, file storage, sign-in sessions, passwords, audit log, email and two-step sign-in for every Integratatech.ai product",
   "license": "UNLICENSED",
   "type": "module",
   "main": "./dist/index.js",
@@ -15,7 +15,8 @@
   },
   "files": [
     "dist",
-    "bin"
+    "bin",
+    "sql"
   ],
   "engines": {
     "node": ">=20"
@@ -26,8 +27,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "exceljs": "^4.4.0",
     "helmet": "^8.3.0",
+    "nodemailer": "^10.6.6",
     "openid-client": "^6.9.1",
     "otplib": "^13.5.0",
     "pg-boss": "^12.35.1",
@@ -36,10 +39,10 @@
     "zod": "^4.6.7"
   },
   "peerDependencies": {
-    "express": "^4.21.0",
     "@aws-sdk/client-s3": "^3.1145.0",
     "@aws-sdk/s3-request-presigner": "^3.1145.0",
-    "@azure/storage-blob": "^12.34.0"
+    "@azure/storage-blob": "^12.34.0",
+    "express": "^4.21.0"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1187.0",
@@ -47,6 +50,7 @@
     "@azure/storage-blob": "^12.34.0",
     "@types/express": "^4.17.21",
     "@types/node": "^22.9.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.6",
     "@types/supertest": "^7.2.1",

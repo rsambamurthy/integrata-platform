@@ -44,7 +44,9 @@ Each step is useful on its own. VendorGate moves first in every step because it 
 - [x] server-kit 0.10.0: storage drivers (local, S3-compatible, Azure), upload checks, ClamAV and file names moved from
       VendorGate (`createStorage`); VendorGate's `integrations/storage` only configures the kit — first step of
       Integrata Documents
-- [ ] Then move sessions, permissions engine, audit log, mailer, `defineModule`, `defineAlgorithm`, AI privacy helpers
+- [x] server-kit 0.11.0: sign-in sessions, passwords, audit log and mailer (`createSessions`, `createAudit`, `createMailer`,
+      `runKitMigrations`) — first used by Integrata Documents; VendorGate, Quayly and the account service move onto them later
+- [ ] Then move `defineModule`, `defineAlgorithm`
 - [ ] Add a tenant-context interface that works for both shared-table and schema-per-tenant
 
 ## Step 4 — `@integrata/api-kit`

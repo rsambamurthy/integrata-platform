@@ -24,3 +24,8 @@ export { createStorage, storageEnvShape, storageEnvProblems, storageConfigFromEn
   sniffType, pdfLooksActive, cleanFileName, typesInWords, FILE_TYPES, DEFAULT_TYPES, PDF, PNG, JPEG, WEBP, HEIC, DOCX, XLSX, CSV,
   type Storage, type StorageConfig, type StorageEnv, type StoredFile, type CheckedUpload, type UploadOptions, type ScanStatus, type StorageDriver,
   type DriverName, type ReadOptions, type ScanResult, type FileType, type S3Config, type AzureConfig } from './storage/index.js';
+export { createSessions, readCookie, sha256, newToken, type Sessions, type SessionOptions, type SignedIn, type StartOptions } from './sessions.js';
+export { hashPassword, checkPassword, passwordProblem, assertStrongPassword } from './passwords.js';
+export { createAudit, type Audit, type AuditEntry, type AuditActor, type ActorType, type AuditRow, type AuditQuery } from './audit.js';
+export { createMailer, type Mailer, type Mail } from './mailer.js';
+export { runKitMigrations, kitMigrationsDir } from './kitMigrations.js';

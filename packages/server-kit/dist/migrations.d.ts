@@ -19,6 +19,9 @@ export interface MigrateOptions {
     logger?: Logger;
     /** What to do when an applied file was edited afterwards. Default 'error'. */
     onChanged?: 'error' | 'warn';
+    /** Table that records applied files (default `schema_migrations`). The kit's own tables use `kit_migrations`, so its
+     *  version numbers never collide with the product's. */
+    table?: string;
 }
 /**
  * Run the pending migrations from `dir` on one connection (use a dedicated client, not a pool:
