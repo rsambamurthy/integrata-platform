@@ -33,6 +33,9 @@ export interface MigrateOptions {
   logger?: Logger;
   /** What to do when an applied file was edited afterwards. Default 'error'. */
   onChanged?: 'error' | 'warn';
+  /** Table that records applied files (default `schema_migrations`). The kit's own tables use `kit_migrations`, so its
+   *  version numbers never collide with the product's. */
+  table?: string;
 }
 
 /**
@@ -42,12 +45,14 @@ export interface MigrateOptions {
 export async function runMigrations(client: SqlClient, dir: string, opts: MigrateOptions = {}): Promise<string[]> {
   const files = migrationFiles(dir);
   const lock = opts.lockKey ?? 'migrations';
+  const table = opts.table ?? 'schema_migrations';
+  if (!/^[a-z_][a-z0-9_]*$/.test(table)) throw new Error(`Invalid migrations table name: ${table}`);
   await client.query('SELECT pg_advisory_lock(hashtext($1))', [lock]);
   try {
-    await client.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
+    await client.query(`CREATE TABLE IF NOT EXISTS ${table} (
       version TEXT PRIMARY KEY, name TEXT NOT NULL, checksum TEXT NOT NULL, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
     const done = new Map<string, string>(
-      (await client.query('SELECT version, checksum FROM schema_migrations')).rows.map((r) => [r.version, r.checksum]));
+      (await client.query(`SELECT version, checksum FROM ${table}`)).rows.map((r) => [r.version, r.checksum]));
     const applied: string[] = [];
     for (const m of files) {
       const was = done.get(m.version);
@@ -61,7 +66,7 @@ export async function runMigrations(client: SqlClient, dir: string, opts: Migrat
       await client.query('BEGIN');
       try {
         await client.query(m.sql);
-        await client.query('INSERT INTO schema_migrations(version, name, checksum) VALUES ($1, $2, $3)', [m.version, m.name, m.checksum]);
+        await client.query(`INSERT INTO ${table}(version, name, checksum) VALUES ($1, $2, $3)`, [m.version, m.name, m.checksum]);
         await client.query('COMMIT');
       } catch (e) {
         await client.query('ROLLBACK');
